@@ -30,6 +30,8 @@ The schema provides SSSOM cross-schema mapping files for:
 - **GeoLink** — oceanographic and earth science repository discovery
 - **SoTerML / GLoSIS (ISO 28258)** — soil profile and terrain data
 - **OGC Simple Features (06-103r4)** — typed geometry hierarchy
+- **GeoJSON (RFC 7946)** — `geom_geojson` slot (`geo:asGeoJSON`) on all `Geometry` subclasses
+- **GeoParquet / WKB** — `geom_wkb` slot (`geo:asWKB`) and `bbox` slot on all `Geometry` subclasses; uses GeoSPARQL 1.1 property URIs
 
 ## Quick links
 

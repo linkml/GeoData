@@ -40,6 +40,11 @@ MIxS `env_medium` without translation.
 06-103r4 (Figure 1) is implemented as first-class LinkML classes mapped to
 `sf:` URIs. This complements GeoSPARQL (`geo:Feature → geo:hasGeometry →
 geo:Geometry`) and allows typed spatial reasoning beyond plain WKT strings.
+Every `Geometry` subclass carries four serialisation slots using GeoSPARQL 1.1
+property URIs: `geom_wkt` (`geo:asWKT`), `geom_geojson` (`geo:asGeoJSON`,
+RFC 7946, longitude-first coordinate order), `geom_wkb` (`geo:asWKB`,
+base64-encoded WKB for GeoParquet), and `bbox` (`geo:hasBoundingBox`,
+`[minLon, minLat, maxLon, maxLat]`).
 
 **QUDT for units.** The `unit` slot accepts QUDT unit URIs/CURIEs
 (`unit:DEG_C`, `unit:M-PER-SEC`, etc.) directly. QUDT is machine-readable,

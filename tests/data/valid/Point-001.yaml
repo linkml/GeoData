@@ -1,0 +1,15 @@
+# WGS84 3-D point demonstrating all four Geometry serialisation forms:
+# WKT (geo:asWKT), GeoJSON (geo:asGeoJSON, RFC 7946 longitude-first),
+# WKB base64 (geo:asWKB, GeoParquet encoding), and bbox (geo:hasBoundingBox).
+x: -105.5767
+y: 36.4072
+z: 2090.0
+srid: 4326
+geom_wkt: "POINT Z (-105.5767 36.4072 2090.0)"
+geom_geojson: '{"type": "Point", "coordinates": [-105.5767, 36.4072, 2090.0]}'
+geom_wkb: "AQEAAACAAAAAXI9W4bkSakDVoMOSVVFCQAAAAAAAAGBpAAA="
+bbox:
+  - "-105.5767"
+  - "36.4072"
+  - "-105.5767"
+  - "36.4072"
