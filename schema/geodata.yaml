@@ -3016,7 +3016,7 @@ classes:
     class_uri: https://w3id.org/linkml/linkml-microschema-profile/CodedValue
 metamodel_version: 1.11.0
 source_file: geodata.yaml
-source_file_date: '2026-12-11T16:37:24'
+source_file_date: '2026-12-11T16:43:28'
 source_file_size: 33515
-generation_date: '2026-12-11T16:37:32'
+generation_date: '2026-12-11T16:43:37'
 
