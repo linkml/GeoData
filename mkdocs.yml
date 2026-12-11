@@ -63,12 +63,13 @@ nav:
   - Home: index.md
   - Schema: elements/index.md
   - About: about.md
+  - Namespace Registration: namespace-registration.md
 
 exclude_docs: |
   /templates-linkml/
 
-site_url: https://linkml.github.io/geodata
-repo_url: https://github.com/linkml/geodata
+site_url: https://linkml.github.io/GeoData
+repo_url: https://github.com/linkml/GeoData
 
 # Uncomment this block to enable use of Google Analytics.
 # Replace the property value with your own ID.
