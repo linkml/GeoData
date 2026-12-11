@@ -1,0 +1,63 @@
+# ---
+# mapping_set_id: https://w3id.org/linkml/geodata/mappings/soso
+# mapping_set_title: "GeoData to Science on Schema.org Mapping"
+# mapping_set_version: "0.1.0"
+# license: https://creativecommons.org/publicdomain/zero/1.0/
+# mapping_date: "2026-11-19"
+# comment: >-
+#   Maps GeoData schema classes and slots to schema.org terms as recommended
+#   by the Science on Schema.org (SOSO) community guidelines
+#   (https://github.com/ESIPFed/science-on-schema.org). These mappings
+#   support generation of schema.org-compliant JSON-LD metadata for
+#   dataset discovery via Google Dataset Search and similar services.
+#   gd:Measurement maps to schema:PropertyValue for simple dataset metadata
+#   and to schema:Observation when observation-level detail is needed.
+# curie_map:
+#   gd: "https://w3id.org/linkml/geodata/"
+#   schema: "https://schema.org/"
+#   skos: "http://www.w3.org/2004/02/skos/core#"
+#   semapv: "https://w3id.org/semapv/vocab/vocab/"
+# ---
+subject_id	subject_label	predicate_id	object_id	object_label	mapping_justification	comment
+gd:Dataset	Dataset	skos:exactMatch	schema:Dataset	Dataset	semapv:ManualMappingCuration	GeoData Dataset directly corresponds to schema:Dataset recommended by SOSO
+gd:MeasurementCollection	MeasurementCollection	skos:closeMatch	schema:Dataset	Dataset	semapv:ManualMappingCuration	A collection of measurements can be described as a schema:Dataset; use schema:isPartOf to nest within gd:Dataset
+gd:TimeSeries	TimeSeries	skos:closeMatch	schema:Dataset	Dataset	semapv:ManualMappingCuration	TimeSeries is a time-ordered MeasurementCollection; schema:Dataset with temporalCoverage
+gd:Profile	Profile	skos:closeMatch	schema:Dataset	Dataset	semapv:ManualMappingCuration	Depth/height profile; schema:Dataset with spatialCoverage
+gd:Transect	Transect	skos:closeMatch	schema:Dataset	Dataset	semapv:ManualMappingCuration	Spatial transect; schema:Dataset with schema:GeoShape LineString spatialCoverage
+gd:Measurement	Measurement	skos:closeMatch	schema:PropertyValue	PropertyValue	semapv:ManualMappingCuration	Single measurement maps to schema:PropertyValue when used as variableMeasured; use schema:Observation for full observation records
+gd:Measurement	Measurement	skos:closeMatch	schema:Observation	Observation	semapv:ManualMappingCuration	schema:Observation (pending wider adoption) captures observedNode, measurementTechnique, and observationDate
+gd:AggregateObservation	AggregateObservation	skos:closeMatch	schema:StatisticalVariable	StatisticalVariable	semapv:ManualMappingCuration	Aggregated/derived observation; schema:StatisticalVariable captures aggregation method
+gd:Geolocation	Geolocation	skos:closeMatch	schema:GeoCoordinates	GeoCoordinates	semapv:ManualMappingCuration	Point location; for areas use schema:GeoShape within schema:Place
+gd:Geolocation	Geolocation	skos:closeMatch	schema:Place	Place	semapv:ManualMappingCuration	Geolocation can be wrapped in schema:Place for use with spatialCoverage
+gd:TemporalExtent	TemporalExtent	skos:closeMatch	schema:DateTime	DateTime	semapv:ManualMappingCuration	TemporalExtent expressed as ISO 8601 interval string for schema:temporalCoverage; or use OWL-Time via schema:temporalCoverage
+gd:Specimen	Specimen	skos:closeMatch	schema:Sample	Sample	semapv:ManualMappingCuration	Physical sample; schema:Sample (pending wider adoption) is the closest equivalent
+gd:title	title	skos:exactMatch	schema:name	name	semapv:ManualMappingCuration	SOSO requires schema:name for dataset title
+gd:description	description	skos:exactMatch	schema:description	description	semapv:ManualMappingCuration	SOSO requires schema:description
+gd:dataset_id	dataset_id	skos:exactMatch	schema:identifier	identifier	semapv:ManualMappingCuration	SOSO recommends schema:identifier for persistent dataset identifiers (DOI, ARK, etc.)
+gd:creator	creator	skos:closeMatch	schema:creator	creator	semapv:ManualMappingCuration	gd:creator is a string; SOSO recommends schema:Person or schema:Organization object with @id
+gd:publisher	publisher	skos:closeMatch	schema:publisher	publisher	semapv:ManualMappingCuration	gd:publisher is a string; SOSO recommends schema:Organization object
+gd:license	license	skos:exactMatch	schema:license	license	semapv:ManualMappingCuration	Both hold a URI for the data license
+gd:keywords	keywords	skos:exactMatch	schema:keywords	keywords	semapv:ManualMappingCuration	SOSO recommends schema:keywords as a list of strings or DefinedTerm objects
+gd:version	version	skos:exactMatch	schema:version	version	semapv:ManualMappingCuration	Dataset version string
+gd:temporal_extent	temporal_extent	skos:closeMatch	schema:temporalCoverage	temporalCoverage	semapv:ManualMappingCuration	SOSO requires schema:temporalCoverage; express as ISO 8601 interval (start/end)
+gd:measurements	measurements	skos:closeMatch	schema:variableMeasured	variableMeasured	semapv:ManualMappingCuration	SOSO recommends schema:variableMeasured for the variables in a dataset; gd:measurements holds instances while variableMeasured holds descriptions
+gd:collections	collections	skos:closeMatch	schema:hasPart	hasPart	semapv:ManualMappingCuration	Nested MeasurementCollections within a Dataset map to schema:hasPart sub-Datasets
+gd:measurement_type	measurement_type	skos:closeMatch	schema:propertyID	propertyID	semapv:ManualMappingCuration	Both identify the measured property; gd:measurement_type uses CURIE/URI, schema:propertyID holds a URL or Text
+gd:value	value	skos:exactMatch	schema:value	value	semapv:ManualMappingCuration	Measured value
+gd:unit	unit	skos:closeMatch	schema:unitCode	unitCode	semapv:ManualMappingCuration	gd:unit uses QUDT URI (unit:DEG_C etc.); schema:unitCode expects UN/CEFACT code or QUDT URI
+gd:result_time	result_time	skos:closeMatch	schema:observationDate	observationDate	semapv:ManualMappingCuration	Time of observation; schema:observationDate is on schema:Observation
+gd:matrix	matrix	skos:broadMatch	schema:additionalProperty	additionalProperty	semapv:ManualMappingCuration	Environmental matrix (ENVO CURIE) has no direct schema.org equivalent; encode as schema:PropertyValue under additionalProperty
+gd:quality_flag	quality_flag	skos:broadMatch	schema:additionalProperty	additionalProperty	semapv:ManualMappingCuration	Quality flag has no direct schema.org equivalent; encode as schema:PropertyValue under additionalProperty
+gd:depth	depth	skos:broadMatch	schema:additionalProperty	additionalProperty	semapv:ManualMappingCuration	Sampling depth has no direct schema.org equivalent; encode as schema:PropertyValue under additionalProperty
+gd:latitude	latitude	skos:exactMatch	schema:latitude	latitude	semapv:ManualMappingCuration	WGS84 latitude in decimal degrees
+gd:longitude	longitude	skos:exactMatch	schema:longitude	longitude	semapv:ManualMappingCuration	WGS84 longitude in decimal degrees
+gd:altitude	altitude	skos:closeMatch	schema:elevation	elevation	semapv:ManualMappingCuration	schema:elevation is a string (with unit); gd:altitude is a float in metres
+gd:start_time	start_time	skos:exactMatch	schema:startDate	startDate	semapv:ManualMappingCuration	ISO 8601 start of temporal extent
+gd:end_time	end_time	skos:exactMatch	schema:endDate	endDate	semapv:ManualMappingCuration	ISO 8601 end of temporal extent
+gd:specimen_id	specimen_id	skos:closeMatch	schema:identifier	identifier	semapv:ManualMappingCuration	Specimen identifier; schema:identifier on schema:Sample
+gd:igsn	igsn	skos:exactMatch	schema:identifier	identifier	semapv:ManualMappingCuration	IGSN URI is a registered persistent identifier; use schema:PropertyValue with propertyID=https://www.igsn.org/
+gd:collection_location	collection_location	skos:closeMatch	schema:locationCreated	locationCreated	semapv:ManualMappingCuration	Geographic location where specimen was collected
+gd:collected_by	collected_by	skos:closeMatch	schema:contributor	contributor	semapv:ManualMappingCuration	Person or org who collected the specimen
+gd:repository	repository	skos:closeMatch	schema:provider	provider	semapv:ManualMappingCuration	Holding institution; SOSO recommends schema:provider for the organization making data available
+gd:aggregation_method	aggregation_method	skos:closeMatch	schema:measurementMethod	measurementMethod	semapv:ManualMappingCuration	Aggregation method (mean, median, etc.); schema:measurementMethod describes how the value was derived
+gd:sample_count	sample_count	skos:broadMatch	schema:additionalProperty	additionalProperty	semapv:ManualMappingCuration	Number of observations aggregated; encode as schema:PropertyValue under additionalProperty
