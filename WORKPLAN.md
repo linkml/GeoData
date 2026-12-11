@@ -252,9 +252,9 @@ The schema will use W3C SOSA/SSN as the foundational observation model, since it
   - All `Specimen` slots → iSamples properties (`samplingLocation`, `samplingTime`, `curationLocation`, `hasMaterialType`, `hasSampleObjectType`, `relatedResource`, etc.)
   - All `SpecimenTypeEnum` values → `msot:` vocabulary (duplicates `meaning:` annotations for SSSOM tooling)
   - 11 ENVO matrix terms → `mat:` vocabulary (provisional ENVO codes flagged for verification)
-- [ ] `mappings/nmdc_mapping.sssom.tsv` — NMDC: `Measurement`/`Specimen` → NMDC `Biosample`; `matrix` slots → MIxS env terms.
-- [ ] `mappings/geolink_mapping.sssom.tsv` — GeoLink: `Dataset` → `gl:Dataset`; `Geolocation` → `gl:Location`; provenance slots → `gl:Person`/`gl:Organization`.
-- [ ] `mappings/soterml_mapping.sssom.tsv` — SoTerML: soil `matrix` measurements → `SoilProfile`/`SoilHorizon`; `depth` → horizon boundaries.
+- [x] `mappings/nmdc_mapping.sssom.tsv` — NMDC: `Specimen` → `nmdc:Biosample`; `Dataset` → `nmdc:Study`; `matrix` → `mixs:env_medium` (exactMatch — both use ENVO terms); depth/elevation/altitude/collection_date → MIxS equivalents; shared ENVO terms documented as requiring no translation.
+- [x] `mappings/geolink_mapping.sssom.tsv` — GeoLink: `Dataset` → `gl:Dataset` (exactMatch); `Geolocation` → `gl:Location`; `Specimen` → `gl:Sample`; `Transect` → `gl:Cruise`; full provenance slot coverage via `gl:hasCreator`/`gl:heldBy`; `trajectory` → `gl:hasTrack`.
+- [x] `mappings/soterml_mapping.sssom.tsv` — SoTerML/GLoSIS (ISO 28258): `Profile` (matrix=soil) → `glosis:SoilProfile`; `Measurement` (soil context) → `glosis:SoilHorizon`; `depth` → `glosis:lowerDepth`; soil property, preparation, and analysis procedure slots mapped; GLoSIS (`w3id.org/glosis`) used as RDF-native expression of ISO 28258 alongside provisional SoTerML URIs.
 - [ ] Validate mappings with at least one representative dataset from each target schema.
 
 ### Phase 4 — Validation and Examples
