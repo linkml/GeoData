@@ -793,6 +793,23 @@ slots:
     domain_of:
     - Geolocation
     range: WKTLiteral
+  geometry:
+    name: geometry
+    definition_uri: https://w3id.org/linkml/geodata/geometry
+    description: "Typed OGC Simple Features geometry for this location (geo:hasGeometry).\
+      \ Follows the GeoSPARQL pattern geo:Feature \u2192 geo:hasGeometry \u2192 geo:Geometry.\
+      \ Use this when geometry-type semantics matter (e.g. Point vs Polygon vs LineString);\
+      \ the WKT serialisation is then carried by Geometry.geom_wkt rather than Geolocation.wkt_geometry."
+    from_schema: https://w3id.org/linkml/geodata
+    mappings:
+    - geo:hasGeometry
+    slot_uri: geo:hasGeometry
+    owner: Geolocation
+    domain_of:
+    - Geolocation
+    range: Geometry
+    inlined: true
+    inlined_as_list: true
   trajectory:
     name: trajectory
     definition_uri: https://w3id.org/linkml/geodata/trajectory
@@ -2268,7 +2285,8 @@ classes:
     name: Geolocation
     definition_uri: https://w3id.org/linkml/geodata/Geolocation
     description: A spatial location expressed as a point, geometry, or named feature.
-      At least one of (latitude + longitude), wkt_geometry, or place_uri MUST be provided.
+      At least one of (latitude + longitude), wkt_geometry, geometry, or place_uri
+      MUST be provided.
     from_schema: https://w3id.org/linkml/geodata
     mappings:
     - geo:Feature
@@ -2277,6 +2295,7 @@ classes:
     - longitude
     - altitude
     - wkt_geometry
+    - geometry
     - place_uri
     - coordinate_system
     class_uri: geo:Feature
@@ -3002,7 +3021,7 @@ classes:
     class_uri: https://w3id.org/linkml/linkml-microschema-profile/CodedValue
 metamodel_version: 1.11.0
 source_file: geodata.yaml
-source_file_date: '2026-12-11T15:13:37'
-source_file_size: 32879
-generation_date: '2026-12-11T15:13:45'
+source_file_date: '2026-12-11T15:31:17'
+source_file_size: 33550
+generation_date: '2026-12-11T15:31:25'
 
