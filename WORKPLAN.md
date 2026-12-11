@@ -239,6 +239,7 @@ The schema will use W3C SOSA/SSN as the foundational observation model, since it
 - [x] Generate JSON Schema, JSON-LD context, OWL, Python dataclasses, Pydantic, TypeScript, and Java from LinkML.
 - [x] Import `linkml-microschema-profile`; annotate `Measurement` as `MicroschemaDefinition`.
 - [x] Add OGC Simple Features geometry hierarchy (06-103r4, Figure 1): `Geometry` abstract root and all concrete/abstract subtypes (`Point`, `Curve`, `LineString`, `Line`, `LinearRing`, `Surface`, `CurvePolygon`, `Polygon`, `GeometryCollection`, `MultiPoint`, `MultiCurve`, `MultiLineString`, `MultiSurface`, `MultiPolygon`) with `sf:` class URIs and geometry attribute slots.
+- [x] Add GeoJSON and GeoParquet geometry serialisation support: `GeoJSONLiteral` type (`geo:geoJSONLiteral`, RFC 7946), `WKBLiteral` type (`geo:wkbLiteral`, base64 WKB); slots `geom_geojson` (`geo:asGeoJSON`), `geom_wkb` (`geo:asWKB`), and `bbox` (`geo:hasBoundingBox`) added to `Geometry`. All use GeoSPARQL 1.1 property URIs alongside existing `geom_wkt`.
 
 ### Phase 2 — Vocabulary Integration ✅
 - [x] Create measurement microschemas (`src/geodata/schema/measurements.yaml`) as named `Measurement` subclasses with rules mapping `measurement_type` to equivalent CURIEs from CF Conventions, SWEET, ENVO, BERVO, and PATO, with postconditions constraining QUDT units and ENVO matrix terms. Initial microschemas: `AirTemperatureMeasurement`, `WaterTemperatureMeasurement`, `SoilpHMeasurement`.
