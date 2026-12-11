@@ -724,14 +724,13 @@ classes:
   Geolocation:
     description: >-
       A spatial location expressed as a point, geometry, or named feature.
-      At least one of (latitude + longitude), wkt_geometry, geometry,
-      or place_uri MUST be provided.
+      At least one of (latitude + longitude), geometry, or place_uri
+      MUST be provided.
     class_uri: geo:Feature
     slots:
       - latitude
       - longitude
       - altitude
-      - wkt_geometry
       - geometry
       - place_uri
       - coordinate_system
