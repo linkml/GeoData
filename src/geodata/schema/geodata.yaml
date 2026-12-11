@@ -59,6 +59,21 @@ types:
     base: str
     description: A geometry encoded as a Well-Known Text (WKT) literal.
 
+  GeoJSONLiteral:
+    uri: geo:geoJSONLiteral
+    base: str
+    description: >-
+      A geometry encoded as a GeoJSON literal (RFC 7946). Coordinate
+      order is longitude, latitude, elevation (x, y, z).
+
+  WKBLiteral:
+    uri: geo:wkbLiteral
+    base: str
+    description: >-
+      A geometry encoded as a Well-Known Binary (WKB) literal, represented
+      here as a base64-encoded string. WKB is the preferred geometry
+      encoding in GeoParquet.
+
   Datetime:
     uri: xsd:dateTime
     base: str
@@ -637,6 +652,32 @@ slots:
     slot_uri: geo:asWKT
     description: Serialisation of this geometry as a WKT literal.
 
+  geom_geojson:
+    range: GeoJSONLiteral
+    slot_uri: geo:asGeoJSON
+    description: >-
+      Serialisation of this geometry as a GeoJSON literal (RFC 7946 /
+      GeoSPARQL 1.1 geo:asGeoJSON). Coordinate order is [longitude,
+      latitude, elevation]. Use for GeoJSON and GeoParquet interoperability.
+
+  geom_wkb:
+    range: WKBLiteral
+    slot_uri: geo:asWKB
+    description: >-
+      Serialisation of this geometry as a Well-Known Binary (WKB) literal
+      encoded as a base64 string (GeoSPARQL 1.1 geo:asWKB). WKB is the
+      preferred encoding in GeoParquet.
+
+  bbox:
+    range: string
+    multivalued: true
+    slot_uri: geo:hasBoundingBox
+    description: >-
+      Bounding box of the geometry as an array of numbers following the
+      GeoJSON convention: [min_longitude, min_latitude, max_longitude,
+      max_latitude] for 2-D, with optional min/max elevation appended
+      for 3-D. Encoded here as a multivalued string slot.
+
   # Point coordinate slots
 
   x:
@@ -972,6 +1013,9 @@ classes:
       - is_simple
       - srid
       - geom_wkt
+      - geom_geojson
+      - geom_wkb
+      - bbox
 
   Point:
     description: >-
