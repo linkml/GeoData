@@ -307,6 +307,18 @@ slots:
       a WKT literal. Use for transects, polygonal areas, or when a
       point is insufficient.
 
+  geometry:
+    range: Geometry
+    inlined: true
+    slot_uri: geo:hasGeometry
+    description: >-
+      Typed OGC Simple Features geometry for this location
+      (geo:hasGeometry). Follows the GeoSPARQL pattern
+      geo:Feature → geo:hasGeometry → geo:Geometry.
+      Use this when geometry-type semantics matter (e.g. Point vs
+      Polygon vs LineString); the WKT serialisation is then carried
+      by Geometry.geom_wkt rather than Geolocation.wkt_geometry.
+
   trajectory:
     range: WKTLiteral
     slot_uri: geo:asWKT
@@ -712,14 +724,15 @@ classes:
   Geolocation:
     description: >-
       A spatial location expressed as a point, geometry, or named feature.
-      At least one of (latitude + longitude), wkt_geometry, or place_uri
-      MUST be provided.
+      At least one of (latitude + longitude), wkt_geometry, geometry,
+      or place_uri MUST be provided.
     class_uri: geo:Feature
     slots:
       - latitude
       - longitude
       - altitude
       - wkt_geometry
+      - geometry
       - place_uri
       - coordinate_system
 
@@ -825,6 +838,7 @@ classes:
       - temporal_extent
       - spatial_extent
       - missing_value_treatment
+      # should I have here as a slot, geometry_type and the range would be a Geometry?
     slot_usage:
       value:
         required: true
@@ -854,6 +868,7 @@ classes:
       - label
       - description
       - license
+      # should I have here as a slot, geometry_type and the range would be a Geometry?
     slot_usage:
       measurements:
         required: true
