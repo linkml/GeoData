@@ -154,6 +154,13 @@ Optional fields:
 - Align soil-specific `measurement_type` values with SoTerML property terms (texture, organic matter, pH, etc.).
 - Map `depth` field to SoTerML horizon upper/lower boundary.
 
+### 3.7 OGC Simple Features (06-103r4)
+- Implement the full geometry type hierarchy from Figure 1 of OGC 06-103r4 as first-class LinkML classes, mapped to `sf:` URIs (`http://www.opengis.net/ont/sf#`).
+- Abstract root `Geometry` carries SRID, dimension properties, and WKT serialisation slot (`geom_wkt`).
+- Concrete geometry types: `Point` (x/y/z/m), `LineString`/`Line`/`LinearRing`, `CurvePolygon`/`Polygon`, `GeometryCollection`, `MultiPoint`, `MultiLineString`, `MultiPolygon`.
+- Abstract intermediates (`Curve`, `Surface`, `MultiCurve`, `MultiSurface`) carry inherited attributes (length, area, perimeter, isClosed).
+- Classes are compatible with GeoSPARQL (`geo:`) and complement the existing `Geolocation` class, which continues to handle point/WKT location slots on observations.
+
 ---
 
 ## 4. Namespace and URI Strategy
@@ -175,6 +182,8 @@ gl:           http://schema.geolink.org/1.0/base/main#
 sdo:          https://stko-kwg.geog.ucsb.edu/lod/
 nmdc:         https://w3id.org/nmdc/
 isam:         https://w3id.org/isample/
+sf:           http://www.opengis.net/ont/sf#
+ogc:          http://www.opengis.net/def/
 ```
 
 The schema will use W3C SOSA/SSN as the foundational observation model, since it is already aligned with OGC, schema.org, and many domain schemas.
@@ -229,6 +238,7 @@ The schema will use W3C SOSA/SSN as the foundational observation model, since it
 - [x] Define slot ranges using QUDT unit URIs (`unit:` prefix) and SOSA for observation properties; `measurement_type` and `unit` are both `uriorcurie`.
 - [x] Generate JSON Schema, JSON-LD context, OWL, Python dataclasses, Pydantic, TypeScript, and Java from LinkML.
 - [x] Import `linkml-microschema-profile`; annotate `Measurement` as `MicroschemaDefinition`.
+- [x] Add OGC Simple Features geometry hierarchy (06-103r4, Figure 1): `Geometry` abstract root and all concrete/abstract subtypes (`Point`, `Curve`, `LineString`, `Line`, `LinearRing`, `Surface`, `CurvePolygon`, `Polygon`, `GeometryCollection`, `MultiPoint`, `MultiCurve`, `MultiLineString`, `MultiSurface`, `MultiPolygon`) with `sf:` class URIs and geometry attribute slots.
 
 ### Phase 2 — Vocabulary Integration ✅
 - [x] Create measurement microschemas (`src/geodata/schema/measurements.yaml`) as named `Measurement` subclasses with rules mapping `measurement_type` to equivalent CURIEs from CF Conventions, SWEET, ENVO, BERVO, and PATO, with postconditions constraining QUDT units and ENVO matrix terms. Initial microschemas: `AirTemperatureMeasurement`, `WaterTemperatureMeasurement`, `SoilpHMeasurement`.
@@ -315,4 +325,6 @@ GeoData/
 - CF Conventions: https://cfconventions.org
 - SWEET Ontology: https://sweetontology.net
 - OGC SOSA: https://docs.ogc.org/is/20-082r4/20-082r4.html
+- OGC Simple Features (geometry model): https://docs.ogc.org/is/06-103r4/06-103r4.pdf
+- OGC Simple Features ontology (sf:): http://www.opengis.net/ont/sf
 - SSSOM (mapping format): https://mapping-commons.github.io/sssom/
