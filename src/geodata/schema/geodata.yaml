@@ -33,6 +33,8 @@ prefixes:
   PATO:     http://purl.obolibrary.org/obo/PATO_
   mat:      https://w3id.org/isample/vocabulary/material/
   msot:     https://w3id.org/isample/vocabulary/materialsampleobjecttype/
+  sf:       http://www.opengis.net/ont/sf#
+  ogc:      http://www.opengis.net/def/
 
 default_prefix: gd
 default_range: string
@@ -577,6 +579,128 @@ slots:
     slot_uri: gd:doi
     description: Digital Object Identifier for this dataset release.
 
+  # --- Geometry slots (OGC Simple Features, 06-103r4 §6.1.2) ---------------
+
+  dimension:
+    range: integer
+    slot_uri: sf:dimension
+    description: >-
+      The inherent dimension of the geometry: 0 for Point/MultiPoint,
+      1 for Curve/MultiCurve, 2 for Surface/MultiSurface,
+      -1 for empty geometry.
+
+  coordinate_dimension:
+    range: integer
+    slot_uri: sf:coordinateDimension
+    description: >-
+      Number of coordinate axes (2 for XY, 3 for XYZ or XYM, 4 for XYZM).
+
+  spatial_dimension:
+    range: integer
+    slot_uri: sf:spatialDimension
+    description: >-
+      Number of spatial (non-measure) coordinate axes (2 or 3).
+
+  is_empty:
+    range: boolean
+    slot_uri: sf:isEmpty
+    description: True if the geometry is empty (contains no points).
+
+  is_simple:
+    range: boolean
+    slot_uri: sf:isSimple
+    description: >-
+      True if the geometry has no anomalous geometric points such as
+      self-intersection or self-tangency.
+
+  srid:
+    range: integer
+    slot_uri: sf:SRID
+    description: >-
+      Spatial Reference System Identifier (SRID). Defaults to 4326 (WGS84).
+    ifabsent: int(4326)
+
+  geom_wkt:
+    range: WKTLiteral
+    slot_uri: geo:asWKT
+    description: Serialisation of this geometry as a WKT literal.
+
+  # Point coordinate slots
+
+  x:
+    range: float
+    slot_uri: sf:x
+    description: X coordinate (easting or longitude, depending on SRID).
+
+  y:
+    range: float
+    slot_uri: sf:y
+    description: Y coordinate (northing or latitude, depending on SRID).
+
+  z:
+    range: float
+    slot_uri: sf:z
+    description: Z coordinate (height or depth). Present only in 3-D geometries.
+
+  m:
+    range: float
+    slot_uri: sf:m
+    description: >-
+      Measure coordinate (M value). Used for linear referencing or
+      other domain-specific scalar values along a geometry.
+
+  # Curve slots
+
+  curve_length:
+    range: float
+    slot_uri: sf:length
+    description: >-
+      Length of the curve in the units of the spatial reference system.
+
+  is_closed:
+    range: boolean
+    slot_uri: sf:isClosed
+    description: >-
+      True if the curve (or multi-curve) is closed, i.e. start point
+      equals end point.
+
+  is_ring:
+    range: boolean
+    slot_uri: sf:isRing
+    description: >-
+      True if the curve is both closed and simple (a linear ring).
+
+  num_points:
+    range: integer
+    slot_uri: sf:numPoints
+    description: Number of points in the LineString (including start and end).
+
+  # Surface slots
+
+  area:
+    range: float
+    slot_uri: sf:area
+    description: >-
+      Area of the surface in the squared units of the spatial reference system.
+
+  perimeter:
+    range: float
+    slot_uri: sf:perimeter
+    description: >-
+      Perimeter of the surface in the units of the spatial reference system.
+
+  num_interior_rings:
+    range: integer
+    slot_uri: sf:numInteriorRing
+    description: Number of interior rings (holes) in a Polygon or CurvePolygon.
+
+  # GeometryCollection slot
+
+  num_geometries:
+    range: integer
+    slot_uri: sf:numGeometries
+    description: Number of component geometries in the collection.
+
 # ---------------------------------------------------------------------------
 # Classes
 # ---------------------------------------------------------------------------
@@ -806,3 +930,192 @@ classes:
       spatial_extent:
         slot_uri: schema:spatialCoverage
         description: Overall spatial coverage of the dataset (WKT bounding box or polygon).
+  
+  # ---------------------------------------------------------------------------
+  # OGC Simple Features geometry hierarchy (06-103r4, Figure 1)
+  # ---------------------------------------------------------------------------
+  #
+  # Class URIs use the OGC Simple Features ontology (sf:)
+  # and are compatible with GeoSPARQL (geo:).
+  #
+  # Abstract classes are marked abstract: true; they cannot be instantiated
+  # directly but carry inherited slots.
+  # ---------------------------------------------------------------------------
+
+  Geometry:
+    description: >-
+      Abstract root of the OGC Simple Features geometry type hierarchy
+      (OGC 06-103r4, §6.1.2). Every geometry has a spatial reference system
+      (SRID) and intrinsic dimension properties. Subclasses specialise by
+      topological dimension and structure.
+    abstract: true
+    class_uri: sf:Geometry
+    slots:
+      - dimension
+      - coordinate_dimension
+      - spatial_dimension
+      - is_empty
+      - is_simple
+      - srid
+      - geom_wkt
+
+  Point:
+    description: >-
+      A zero-dimensional geometry that occupies a single location in
+      coordinate space. Coordinates are X (easting/longitude) and
+      Y (northing/latitude), with optional Z (elevation) and M (measure).
+      (OGC 06-103r4, §6.1.4)
+    is_a: Geometry
+    class_uri: sf:Point
+    slots:
+      - x
+      - y
+      - z
+      - m
+    slot_usage:
+      x:
+        required: true
+      y:
+        required: true
+      dimension:
+        ifabsent: int(0)
+
+  Curve:
+    description: >-
+      Abstract one-dimensional geometry whose points form a continuous
+      sequence. A Curve is simple if it does not pass through the same
+      point twice, and closed if its start and end points coincide.
+      (OGC 06-103r4, §6.1.6)
+    abstract: true
+    is_a: Geometry
+    class_uri: sf:Curve
+    slots:
+      - curve_length
+      - is_closed
+      - is_ring
+    slot_usage:
+      dimension:
+        ifabsent: int(1)
+
+  LineString:
+    description: >-
+      A Curve with linear interpolation between consecutive points.
+      Defined by an ordered sequence of two or more Points.
+      A LineString with exactly two points is a Line; a closed, simple
+      LineString is a LinearRing.
+      (OGC 06-103r4, §6.1.7)
+    is_a: Curve
+    class_uri: sf:LineString
+    slots:
+      - num_points
+
+  Line:
+    description: >-
+      A LineString with exactly two Points.
+      (OGC 06-103r4, §6.1.8)
+    is_a: LineString
+    class_uri: sf:Line
+
+  LinearRing:
+    description: >-
+      A closed, simple LineString — start and end points are identical
+      and the curve does not self-intersect. Used as the boundary of
+      a Polygon or CurvePolygon.
+      (OGC 06-103r4, §6.1.8)
+    is_a: LineString
+    class_uri: sf:LinearRing
+
+  Surface:
+    description: >-
+      Abstract two-dimensional geometry. Its area and perimeter are
+      computed in the units of the associated spatial reference system.
+      (OGC 06-103r4, §6.1.9)
+    abstract: true
+    is_a: Geometry
+    class_uri: sf:Surface
+    slots:
+      - area
+      - perimeter
+    slot_usage:
+      dimension:
+        ifabsent: int(2)
+
+  CurvePolygon:
+    description: >-
+      A planar surface defined by one exterior boundary ring and zero or
+      more interior boundary rings (holes). Boundary rings may be any
+      Curve subtype; for the common case of linear rings see Polygon.
+      (OGC 06-103r4, §6.1.10)
+    is_a: Surface
+    class_uri: sf:CurvePolygon
+    slots:
+      - num_interior_rings
+
+  Polygon:
+    description: >-
+      A CurvePolygon whose boundary rings are all LinearRings. The most
+      common planar surface type; directly corresponds to the WKT POLYGON
+      construct.
+      (OGC 06-103r4, §6.1.11)
+    is_a: CurvePolygon
+    class_uri: sf:Polygon
+
+  GeometryCollection:
+    description: >-
+      A heterogeneous collection of zero or more Geometry objects.
+      Component geometries may be of any type (including nested
+      collections). Specialised homogeneous subtypes are MultiPoint,
+      MultiCurve, and MultiSurface.
+      (OGC 06-103r4, §6.1.12)
+    is_a: Geometry
+    class_uri: sf:GeometryCollection
+    slots:
+      - num_geometries
+
+  MultiPoint:
+    description: >-
+      A GeometryCollection whose elements are all Points. It is simple
+      if no two Points are coincident (spatially equal).
+      (OGC 06-103r4, §6.1.13)
+    is_a: GeometryCollection
+    class_uri: sf:MultiPoint
+
+  MultiCurve:
+    description: >-
+      Abstract GeometryCollection whose elements are all Curves.
+      It is closed if every element Curve is closed, and simple if
+      no two elements cross.
+      (OGC 06-103r4, §6.1.14)
+    abstract: true
+    is_a: GeometryCollection
+    class_uri: sf:MultiCurve
+    slots:
+      - curve_length
+      - is_closed
+
+  MultiLineString:
+    description: >-
+      A MultiCurve whose elements are all LineStrings.
+      (OGC 06-103r4, §6.1.15)
+    is_a: MultiCurve
+    class_uri: sf:MultiLineString
+
+  MultiSurface:
+    description: >-
+      Abstract GeometryCollection whose elements are all Surfaces.
+      (OGC 06-103r4, §6.1.16)
+    abstract: true
+    is_a: GeometryCollection
+    class_uri: sf:MultiSurface
+    slots:
+      - area
+      - perimeter
+
+  MultiPolygon:
+    description: >-
+      A MultiSurface whose elements are all Polygons. The interiors of
+      any two component Polygons must not intersect; their boundaries
+      may touch only at a finite number of points.
+      (OGC 06-103r4, §6.1.17)
+    is_a: MultiSurface
+    class_uri: sf:MultiPolygon
