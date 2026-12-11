@@ -246,14 +246,15 @@ The schema will use W3C SOSA/SSN as the foundational observation model, since it
 - [x] SKOS matrix→iSamples Material mappings folded into Phase 3 iSamples SSSOM file (see below).
 
 ### Phase 3 — Cross-Schema Mappings
-- [ ] Write OWL / SSSOM mapping files for NMDC, iSamples, SOSO, GeoLink, SoTerML.
-- [ ] Draft `mappings/isamples_mapping.sssom.tsv` covering:
-  - `Specimen` → `isam:PhysicalSample`
-  - `Specimen.specimen_type` terms → iSamples SampleType vocabulary
-  - `Specimen.material` terms → iSamples Material vocabulary
-  - `Specimen.collection_location` → `isam:SamplingLocation`
-  - `Specimen.repository` / `curation_location` → `isam:curationLocation`
-  - SKOS mappings from ENVO matrix terms to iSamples Material vocabulary (e.g. `ENVO:00001998` → `isam:mat:Soil`)
+- [x] `mappings/soso_mapping.sssom.tsv` — Science on Schema.org: `Dataset`, `Measurement`, `TimeSeries`, `AggregateObservation`, `Specimen`, and all key slots mapped to `schema:` terms.
+- [x] `mappings/isamples_mapping.sssom.tsv` — Internet of Samples:
+  - `Specimen` → `isam:PhysicalSample` and `sosa:Sample`
+  - All `Specimen` slots → iSamples properties (`samplingLocation`, `samplingTime`, `curationLocation`, `hasMaterialType`, `hasSampleObjectType`, `relatedResource`, etc.)
+  - All `SpecimenTypeEnum` values → `msot:` vocabulary (duplicates `meaning:` annotations for SSSOM tooling)
+  - 11 ENVO matrix terms → `mat:` vocabulary (provisional ENVO codes flagged for verification)
+- [ ] `mappings/nmdc_mapping.sssom.tsv` — NMDC: `Measurement`/`Specimen` → NMDC `Biosample`; `matrix` slots → MIxS env terms.
+- [ ] `mappings/geolink_mapping.sssom.tsv` — GeoLink: `Dataset` → `gl:Dataset`; `Geolocation` → `gl:Location`; provenance slots → `gl:Person`/`gl:Organization`.
+- [ ] `mappings/soterml_mapping.sssom.tsv` — SoTerML: soil `matrix` measurements → `SoilProfile`/`SoilHorizon`; `depth` → horizon boundaries.
 - [ ] Validate mappings with at least one representative dataset from each target schema.
 
 ### Phase 4 — Validation and Examples
