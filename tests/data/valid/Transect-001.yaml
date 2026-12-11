@@ -1,0 +1,42 @@
+# Sea surface temperature transect across a continental shelf — GeoLink alignment scenario.
+# Maps to gl:Cruise (spatially trackable observing event); trajectory maps to
+# gl:hasTrack; platform maps to gl:hasPlatform; observer maps to gl:hasCreator.
+label: "RV Atlantis Shelf Temperature Transect AT47-001"
+platform: research vessel
+matrix: "ENVO:00002006"
+measurement_type: "http://vocab.nerc.ac.uk/standard_name/sea_surface_temperature/"
+trajectory: "LINESTRING(-70.5 41.2, -70.3 41.4, -70.1 41.6)"
+temporal_extent:
+  start_time: "2023-08-10T06:00:00Z"
+  end_time: "2023-08-10T14:00:00Z"
+measurements:
+  - measurement_type: "http://vocab.nerc.ac.uk/standard_name/sea_surface_temperature/"
+    value: "18.3"
+    unit: "unit:DEG_C"
+    matrix: "ENVO:00002006"
+    geolocation:
+      latitude: 41.2
+      longitude: -70.5
+    result_time: "2023-08-10T06:00:00Z"
+    depth: 2.0
+    quality_flag: good
+  - measurement_type: "http://vocab.nerc.ac.uk/standard_name/sea_surface_temperature/"
+    value: "17.9"
+    unit: "unit:DEG_C"
+    matrix: "ENVO:00002006"
+    geolocation:
+      latitude: 41.4
+      longitude: -70.3
+    result_time: "2023-08-10T10:00:00Z"
+    depth: 2.0
+    quality_flag: good
+  - measurement_type: "http://vocab.nerc.ac.uk/standard_name/sea_surface_temperature/"
+    value: "17.5"
+    unit: "unit:DEG_C"
+    matrix: "ENVO:00002006"
+    geolocation:
+      latitude: 41.6
+      longitude: -70.1
+    result_time: "2023-08-10T14:00:00Z"
+    depth: 2.0
+    quality_flag: good

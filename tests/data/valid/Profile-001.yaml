@@ -1,0 +1,55 @@
+# Soil pH depth profile from a NEON grassland site — SoTerML / GLoSIS alignment scenario.
+# Maps to glosis:SoilProfile; each Measurement maps to a glosis:SoilHorizon
+# with depth as glosis:lowerDepth and matrix as ENVO:00001998 (soil).
+label: "NEON CPER Soil pH Depth Profile — 2023-06-20"
+platform: soil coring
+matrix: "ENVO:00001998"
+measurement_type: "ENVO:09200010"
+geolocation:
+  latitude: 40.8155
+  longitude: -104.7458
+  altitude: 1654.0
+temporal_extent:
+  start_time: "2023-06-20T09:00:00Z"
+  end_time: "2023-06-20T12:00:00Z"
+measurements:
+  - measurement_type: "ENVO:09200010"
+    value: "6.8"
+    unit: "unit:PH"
+    matrix: "ENVO:00001998"
+    geolocation:
+      latitude: 40.8155
+      longitude: -104.7458
+    result_time: "2023-06-20T09:30:00Z"
+    depth: 0.05
+    quality_flag: good
+  - measurement_type: "ENVO:09200010"
+    value: "7.1"
+    unit: "unit:PH"
+    matrix: "ENVO:00001998"
+    geolocation:
+      latitude: 40.8155
+      longitude: -104.7458
+    result_time: "2023-06-20T09:45:00Z"
+    depth: 0.15
+    quality_flag: good
+  - measurement_type: "ENVO:09200010"
+    value: "7.4"
+    unit: "unit:PH"
+    matrix: "ENVO:00001998"
+    geolocation:
+      latitude: 40.8155
+      longitude: -104.7458
+    result_time: "2023-06-20T10:00:00Z"
+    depth: 0.30
+    quality_flag: good
+  - measurement_type: "ENVO:09200010"
+    value: "7.6"
+    unit: "unit:PH"
+    matrix: "ENVO:00001998"
+    geolocation:
+      latitude: 40.8155
+      longitude: -104.7458
+    result_time: "2023-06-20T10:15:00Z"
+    depth: 0.60
+    quality_flag: good
