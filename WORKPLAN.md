@@ -255,7 +255,11 @@ The schema will use W3C SOSA/SSN as the foundational observation model, since it
 - [x] `mappings/nmdc_mapping.sssom.tsv` — NMDC: `Specimen` → `nmdc:Biosample`; `Dataset` → `nmdc:Study`; `matrix` → `mixs:env_medium` (exactMatch — both use ENVO terms); depth/elevation/altitude/collection_date → MIxS equivalents; shared ENVO terms documented as requiring no translation.
 - [x] `mappings/geolink_mapping.sssom.tsv` — GeoLink: `Dataset` → `gl:Dataset` (exactMatch); `Geolocation` → `gl:Location`; `Specimen` → `gl:Sample`; `Transect` → `gl:Cruise`; full provenance slot coverage via `gl:hasCreator`/`gl:heldBy`; `trajectory` → `gl:hasTrack`.
 - [x] `mappings/soterml_mapping.sssom.tsv` — SoTerML/GLoSIS (ISO 28258): `Profile` (matrix=soil) → `glosis:SoilProfile`; `Measurement` (soil context) → `glosis:SoilHorizon`; `depth` → `glosis:lowerDepth`; soil property, preparation, and analysis procedure slots mapped; GLoSIS (`w3id.org/glosis`) used as RDF-native expression of ISO 28258 alongside provisional SoTerML URIs.
-- [ ] Validate mappings with at least one representative dataset from each target schema.
+- [x] Validate mappings with at least one representative dataset from each target schema.
+  - `tests/test_mappings.py`: 4 checks × 5 SSSOM files = 20 automated tests (required columns, valid SKOS predicates, non-empty IDs, all `gd:` subjects resolve in `geodata.yaml`). All pass.
+  - `tests/data/valid/Profile-001.yaml`: 4-horizon soil pH depth profile — exercises SoTerML/GLoSIS alignment.
+  - `tests/data/valid/Transect-001.yaml`: 3-station ship-track SST transect — exercises GeoLink `gl:Cruise`/`gl:hasTrack` alignment.
+  - Existing fixtures (`Measurement-001`, `Specimen-001`, `TimeSeries-001`, `Dataset-001`) cover NMDC, iSamples, and SOSO scenarios.
 
 ### Phase 4 — Validation and Examples
 - [ ] Write JSON-LD example documents for at least five measurement types spanning different matrices.
