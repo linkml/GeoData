@@ -576,6 +576,66 @@
 <td>A spatial location expressed as a point, geometry, or named feature</td>
 </tr>
 <tr>
+<td><a href="Geometry/">Geometry</a></td>
+<td>Abstract root of the OGC Simple Features geometry type hierarchy (OGC 06-103r...</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="Curve/">Curve</a></td>
+<td>Abstract one-dimensional geometry whose points form a continuous sequence</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="LineString/">LineString</a></td>
+<td>A Curve with linear interpolation between consecutive points</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="Line/">Line</a></td>
+<td>A LineString with exactly two Points</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="LinearRing/">LinearRing</a></td>
+<td>A closed, simple LineString — start and end points are identical and the curv...</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="GeometryCollection/">GeometryCollection</a></td>
+<td>A heterogeneous collection of zero or more Geometry objects</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="MultiCurve/">MultiCurve</a></td>
+<td>Abstract GeometryCollection whose elements are all Curves</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="MultiLineString/">MultiLineString</a></td>
+<td>A MultiCurve whose elements are all LineStrings</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="MultiPoint/">MultiPoint</a></td>
+<td>A GeometryCollection whose elements are all Points</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="MultiSurface/">MultiSurface</a></td>
+<td>Abstract GeometryCollection whose elements are all Surfaces</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="MultiPolygon/">MultiPolygon</a></td>
+<td>A MultiSurface whose elements are all Polygons</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="Point/">Point</a></td>
+<td>A zero-dimensional geometry that occupies a single location in coordinate spa...</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="Surface/">Surface</a></td>
+<td>Abstract two-dimensional geometry</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="CurvePolygon/">CurvePolygon</a></td>
+<td>A planar surface defined by one exterior boundary ring and zero or more inter...</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="Polygon/">Polygon</a></td>
+<td>A CurvePolygon whose boundary rings are all LinearRings</td>
+</tr>
+<tr>
 <td><a href="Measurement/">Measurement</a></td>
 <td>A single observed value of a property at a location and time</td>
 </tr>
@@ -651,6 +711,10 @@
 <td>Altitude above the WGS84 ellipsoid, in metres</td>
 </tr>
 <tr>
+<td><a href="area/">area</a></td>
+<td>Area of the surface in the squared units of the spatial reference system</td>
+</tr>
+<tr>
 <td><a href="code/">code</a></td>
 <td>The code value as a CURIE</td>
 </tr>
@@ -683,6 +747,10 @@
 <td>Comparison operator (less than, greater than, etc</td>
 </tr>
 <tr>
+<td><a href="coordinate_dimension/">coordinate_dimension</a></td>
+<td>Number of coordinate axes (2 for XY, 3 for XYZ or XYM, 4 for XYZM)</td>
+</tr>
+<tr>
 <td><a href="coordinate_system/">coordinate_system</a></td>
 <td>Coordinate reference system identifier</td>
 </tr>
@@ -693,6 +761,10 @@
 <tr>
 <td><a href="curation_location/">curation_location</a></td>
 <td>Current physical storage location within the repository (e</td>
+</tr>
+<tr>
+<td><a href="curve_length/">curve_length</a></td>
+<td>Length of the curve in the units of the spatial reference system</td>
 </tr>
 <tr>
 <td><a href="dataset/">dataset</a></td>
@@ -713,6 +785,10 @@
 <tr>
 <td><a href="description/">description</a></td>
 <td>Free-text description of this entity</td>
+</tr>
+<tr>
+<td><a href="dimension/">dimension</a></td>
+<td>The inherent dimension of the geometry: 0 for Point/MultiPoint, 1 for Curve/M...</td>
 </tr>
 <tr>
 <td><a href="doi/">doi</a></td>
@@ -739,6 +815,10 @@
 <td>Spatial location associated with this entity</td>
 </tr>
 <tr>
+<td><a href="geom_wkt/">geom_wkt</a></td>
+<td>Serialisation of this geometry as a WKT literal</td>
+</tr>
+<tr>
 <td><a href="igsn/">igsn</a></td>
 <td>International Geo Sample Number (IGSN) for this specimen as a resolvable URI ...</td>
 </tr>
@@ -761,6 +841,22 @@
 <tr>
 <td><a href="interval_start/">interval_start</a></td>
 <td>Start of the interval</td>
+</tr>
+<tr>
+<td><a href="is_closed/">is_closed</a></td>
+<td>True if the curve (or multi-curve) is closed, i</td>
+</tr>
+<tr>
+<td><a href="is_empty/">is_empty</a></td>
+<td>True if the geometry is empty (contains no points)</td>
+</tr>
+<tr>
+<td><a href="is_ring/">is_ring</a></td>
+<td>True if the curve is both closed and simple (a linear ring)</td>
+</tr>
+<tr>
+<td><a href="is_simple/">is_simple</a></td>
+<td>True if the geometry has no anomalous geometric points such as self-intersect...</td>
 </tr>
 <tr>
 <td><a href="keywords/">keywords</a></td>
@@ -791,6 +887,10 @@
 <td>WGS84 decimal longitude (−180 to +180)</td>
 </tr>
 <tr>
+<td><a href="m/">m</a></td>
+<td>Measure coordinate (M value)</td>
+</tr>
+<tr>
 <td><a href="mass/">mass</a></td>
 <td>Mass of the specimen in grams</td>
 </tr>
@@ -819,6 +919,18 @@
 <td>How missing or null input values were handled prior to aggregation (e</td>
 </tr>
 <tr>
+<td><a href="num_geometries/">num_geometries</a></td>
+<td>Number of component geometries in the collection</td>
+</tr>
+<tr>
+<td><a href="num_interior_rings/">num_interior_rings</a></td>
+<td>Number of interior rings (holes) in a Polygon or CurvePolygon</td>
+</tr>
+<tr>
+<td><a href="num_points/">num_points</a></td>
+<td>Number of points in the LineString (including start and end)</td>
+</tr>
+<tr>
 <td><a href="observation_result/">observation_result</a></td>
 <td>The outcome of the observation type - answer, value, result, determination</td>
 </tr>
@@ -837,6 +949,10 @@
 <tr>
 <td><a href="parent_specimen/">parent_specimen</a></td>
 <td>Parent specimen from which this one was derived (e</td>
+</tr>
+<tr>
+<td><a href="perimeter/">perimeter</a></td>
+<td>Perimeter of the surface in the units of the spatial reference system</td>
 </tr>
 <tr>
 <td><a href="place_uri/">place_uri</a></td>
@@ -891,6 +1007,10 @@
 <td>Number of non-missing input values included in the aggregation</td>
 </tr>
 <tr>
+<td><a href="spatial_dimension/">spatial_dimension</a></td>
+<td>Number of spatial (non-measure) coordinate axes (2 or 3)</td>
+</tr>
+<tr>
 <td><a href="spatial_extent/">spatial_extent</a></td>
 <td>Spatial footprint encoded as WKT (bounding box, polygon, etc</td>
 </tr>
@@ -905,6 +1025,10 @@
 <tr>
 <td><a href="specimen_type/">specimen_type</a></td>
 <td>The kind of physical specimen</td>
+</tr>
+<tr>
+<td><a href="srid/">srid</a></td>
+<td>Spatial Reference System Identifier (SRID)</td>
 </tr>
 <tr>
 <td><a href="start_time/">start_time</a></td>
@@ -957,6 +1081,18 @@
 <tr>
 <td><a href="wkt_geometry/">wkt_geometry</a></td>
 <td>Geometry (point, line, polygon, bounding box, etc</td>
+</tr>
+<tr>
+<td><a href="x/">x</a></td>
+<td>X coordinate (easting or longitude, depending on SRID)</td>
+</tr>
+<tr>
+<td><a href="y/">y</a></td>
+<td>Y coordinate (northing or latitude, depending on SRID)</td>
+</tr>
+<tr>
+<td><a href="z/">z</a></td>
+<td>Z coordinate (height or depth)</td>
 </tr>
 </tbody>
 </table>

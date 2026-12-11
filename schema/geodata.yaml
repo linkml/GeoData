@@ -73,6 +73,12 @@ prefixes:
   msot:
     prefix_prefix: msot
     prefix_reference: https://w3id.org/isample/vocabulary/materialsampleobjecttype/
+  sf:
+    prefix_prefix: sf
+    prefix_reference: http://www.opengis.net/ont/sf#
+  ogc:
+    prefix_prefix: ogc
+    prefix_reference: http://www.opengis.net/def/
 default_prefix: gd
 default_range: string
 types:
@@ -1334,6 +1340,244 @@ slots:
     domain_of:
     - Dataset
     range: uri
+  dimension:
+    name: dimension
+    definition_uri: https://w3id.org/linkml/geodata/dimension
+    description: 'The inherent dimension of the geometry: 0 for Point/MultiPoint,
+      1 for Curve/MultiCurve, 2 for Surface/MultiSurface, -1 for empty geometry.'
+    from_schema: https://w3id.org/linkml/geodata
+    mappings:
+    - sf:dimension
+    slot_uri: sf:dimension
+    owner: Geometry
+    domain_of:
+    - Geometry
+    range: integer
+  coordinate_dimension:
+    name: coordinate_dimension
+    definition_uri: https://w3id.org/linkml/geodata/coordinate_dimension
+    description: Number of coordinate axes (2 for XY, 3 for XYZ or XYM, 4 for XYZM).
+    from_schema: https://w3id.org/linkml/geodata
+    mappings:
+    - sf:coordinateDimension
+    slot_uri: sf:coordinateDimension
+    owner: Geometry
+    domain_of:
+    - Geometry
+    range: integer
+  spatial_dimension:
+    name: spatial_dimension
+    definition_uri: https://w3id.org/linkml/geodata/spatial_dimension
+    description: Number of spatial (non-measure) coordinate axes (2 or 3).
+    from_schema: https://w3id.org/linkml/geodata
+    mappings:
+    - sf:spatialDimension
+    slot_uri: sf:spatialDimension
+    owner: Geometry
+    domain_of:
+    - Geometry
+    range: integer
+  is_empty:
+    name: is_empty
+    definition_uri: https://w3id.org/linkml/geodata/is_empty
+    description: True if the geometry is empty (contains no points).
+    from_schema: https://w3id.org/linkml/geodata
+    mappings:
+    - sf:isEmpty
+    slot_uri: sf:isEmpty
+    owner: Geometry
+    domain_of:
+    - Geometry
+    range: boolean
+  is_simple:
+    name: is_simple
+    definition_uri: https://w3id.org/linkml/geodata/is_simple
+    description: True if the geometry has no anomalous geometric points such as self-intersection
+      or self-tangency.
+    from_schema: https://w3id.org/linkml/geodata
+    mappings:
+    - sf:isSimple
+    slot_uri: sf:isSimple
+    owner: Geometry
+    domain_of:
+    - Geometry
+    range: boolean
+  srid:
+    name: srid
+    definition_uri: https://w3id.org/linkml/geodata/srid
+    description: Spatial Reference System Identifier (SRID). Defaults to 4326 (WGS84).
+    from_schema: https://w3id.org/linkml/geodata
+    mappings:
+    - sf:SRID
+    slot_uri: sf:SRID
+    ifabsent: int(4326)
+    owner: Geometry
+    domain_of:
+    - Geometry
+    range: integer
+  geom_wkt:
+    name: geom_wkt
+    definition_uri: https://w3id.org/linkml/geodata/geom_wkt
+    description: Serialisation of this geometry as a WKT literal.
+    from_schema: https://w3id.org/linkml/geodata
+    mappings:
+    - geo:asWKT
+    slot_uri: geo:asWKT
+    owner: Geometry
+    domain_of:
+    - Geometry
+    range: WKTLiteral
+  x:
+    name: x
+    definition_uri: https://w3id.org/linkml/geodata/x
+    description: X coordinate (easting or longitude, depending on SRID).
+    from_schema: https://w3id.org/linkml/geodata
+    mappings:
+    - sf:x
+    slot_uri: sf:x
+    owner: Point
+    domain_of:
+    - Point
+    range: float
+  y:
+    name: y
+    definition_uri: https://w3id.org/linkml/geodata/y
+    description: Y coordinate (northing or latitude, depending on SRID).
+    from_schema: https://w3id.org/linkml/geodata
+    mappings:
+    - sf:y
+    slot_uri: sf:y
+    owner: Point
+    domain_of:
+    - Point
+    range: float
+  z:
+    name: z
+    definition_uri: https://w3id.org/linkml/geodata/z
+    description: Z coordinate (height or depth). Present only in 3-D geometries.
+    from_schema: https://w3id.org/linkml/geodata
+    mappings:
+    - sf:z
+    slot_uri: sf:z
+    owner: Point
+    domain_of:
+    - Point
+    range: float
+  m:
+    name: m
+    definition_uri: https://w3id.org/linkml/geodata/m
+    description: Measure coordinate (M value). Used for linear referencing or other
+      domain-specific scalar values along a geometry.
+    from_schema: https://w3id.org/linkml/geodata
+    mappings:
+    - sf:m
+    slot_uri: sf:m
+    owner: Point
+    domain_of:
+    - Point
+    range: float
+  curve_length:
+    name: curve_length
+    definition_uri: https://w3id.org/linkml/geodata/curve_length
+    description: Length of the curve in the units of the spatial reference system.
+    from_schema: https://w3id.org/linkml/geodata
+    mappings:
+    - sf:length
+    slot_uri: sf:length
+    owner: MultiCurve
+    domain_of:
+    - Curve
+    - MultiCurve
+    range: float
+  is_closed:
+    name: is_closed
+    definition_uri: https://w3id.org/linkml/geodata/is_closed
+    description: True if the curve (or multi-curve) is closed, i.e. start point equals
+      end point.
+    from_schema: https://w3id.org/linkml/geodata
+    mappings:
+    - sf:isClosed
+    slot_uri: sf:isClosed
+    owner: MultiCurve
+    domain_of:
+    - Curve
+    - MultiCurve
+    range: boolean
+  is_ring:
+    name: is_ring
+    definition_uri: https://w3id.org/linkml/geodata/is_ring
+    description: True if the curve is both closed and simple (a linear ring).
+    from_schema: https://w3id.org/linkml/geodata
+    mappings:
+    - sf:isRing
+    slot_uri: sf:isRing
+    owner: Curve
+    domain_of:
+    - Curve
+    range: boolean
+  num_points:
+    name: num_points
+    definition_uri: https://w3id.org/linkml/geodata/num_points
+    description: Number of points in the LineString (including start and end).
+    from_schema: https://w3id.org/linkml/geodata
+    mappings:
+    - sf:numPoints
+    slot_uri: sf:numPoints
+    owner: LineString
+    domain_of:
+    - LineString
+    range: integer
+  area:
+    name: area
+    definition_uri: https://w3id.org/linkml/geodata/area
+    description: Area of the surface in the squared units of the spatial reference
+      system.
+    from_schema: https://w3id.org/linkml/geodata
+    mappings:
+    - sf:area
+    slot_uri: sf:area
+    owner: MultiSurface
+    domain_of:
+    - Surface
+    - MultiSurface
+    range: float
+  perimeter:
+    name: perimeter
+    definition_uri: https://w3id.org/linkml/geodata/perimeter
+    description: Perimeter of the surface in the units of the spatial reference system.
+    from_schema: https://w3id.org/linkml/geodata
+    mappings:
+    - sf:perimeter
+    slot_uri: sf:perimeter
+    owner: MultiSurface
+    domain_of:
+    - Surface
+    - MultiSurface
+    range: float
+  num_interior_rings:
+    name: num_interior_rings
+    definition_uri: https://w3id.org/linkml/geodata/num_interior_rings
+    description: Number of interior rings (holes) in a Polygon or CurvePolygon.
+    from_schema: https://w3id.org/linkml/geodata
+    mappings:
+    - sf:numInteriorRing
+    slot_uri: sf:numInteriorRing
+    owner: CurvePolygon
+    domain_of:
+    - CurvePolygon
+    range: integer
+  num_geometries:
+    name: num_geometries
+    definition_uri: https://w3id.org/linkml/geodata/num_geometries
+    description: Number of component geometries in the collection.
+    from_schema: https://w3id.org/linkml/geodata
+    mappings:
+    - sf:numGeometries
+    slot_uri: sf:numGeometries
+    owner: GeometryCollection
+    domain_of:
+    - GeometryCollection
+    range: integer
   profile_version:
     name: profile_version
     definition_uri: https://w3id.org/linkml/linkml-microschema-profile/profile_version
@@ -1926,6 +2170,99 @@ slots:
     is_usage_slot: true
     usage_slot_name: spatial_extent
     range: WKTLiteral
+  Point_x:
+    name: Point_x
+    definition_uri: https://w3id.org/linkml/geodata/x
+    description: X coordinate (easting or longitude, depending on SRID).
+    from_schema: https://w3id.org/linkml/geodata
+    mappings:
+    - sf:x
+    is_a: x
+    domain: Point
+    slot_uri: sf:x
+    alias: x
+    owner: Point
+    domain_of:
+    - Point
+    is_usage_slot: true
+    usage_slot_name: x
+    range: float
+    required: true
+  Point_y:
+    name: Point_y
+    definition_uri: https://w3id.org/linkml/geodata/y
+    description: Y coordinate (northing or latitude, depending on SRID).
+    from_schema: https://w3id.org/linkml/geodata
+    mappings:
+    - sf:y
+    is_a: y
+    domain: Point
+    slot_uri: sf:y
+    alias: y
+    owner: Point
+    domain_of:
+    - Point
+    is_usage_slot: true
+    usage_slot_name: y
+    range: float
+    required: true
+  Point_dimension:
+    name: Point_dimension
+    definition_uri: https://w3id.org/linkml/geodata/dimension
+    description: 'The inherent dimension of the geometry: 0 for Point/MultiPoint,
+      1 for Curve/MultiCurve, 2 for Surface/MultiSurface, -1 for empty geometry.'
+    from_schema: https://w3id.org/linkml/geodata
+    mappings:
+    - sf:dimension
+    is_a: dimension
+    domain: Point
+    slot_uri: sf:dimension
+    ifabsent: int(0)
+    alias: dimension
+    owner: Point
+    domain_of:
+    - Point
+    is_usage_slot: true
+    usage_slot_name: dimension
+    range: integer
+  Curve_dimension:
+    name: Curve_dimension
+    definition_uri: https://w3id.org/linkml/geodata/dimension
+    description: 'The inherent dimension of the geometry: 0 for Point/MultiPoint,
+      1 for Curve/MultiCurve, 2 for Surface/MultiSurface, -1 for empty geometry.'
+    from_schema: https://w3id.org/linkml/geodata
+    mappings:
+    - sf:dimension
+    is_a: dimension
+    domain: Curve
+    slot_uri: sf:dimension
+    ifabsent: int(1)
+    alias: dimension
+    owner: Curve
+    domain_of:
+    - Curve
+    is_usage_slot: true
+    usage_slot_name: dimension
+    range: integer
+  Surface_dimension:
+    name: Surface_dimension
+    definition_uri: https://w3id.org/linkml/geodata/dimension
+    description: 'The inherent dimension of the geometry: 0 for Point/MultiPoint,
+      1 for Curve/MultiCurve, 2 for Surface/MultiSurface, -1 for empty geometry.'
+    from_schema: https://w3id.org/linkml/geodata
+    mappings:
+    - sf:dimension
+    is_a: dimension
+    domain: Surface
+    slot_uri: sf:dimension
+    ifabsent: int(2)
+    alias: dimension
+    owner: Surface
+    domain_of:
+    - Surface
+    is_usage_slot: true
+    usage_slot_name: dimension
+    range: integer
 classes:
   Geolocation:
     name: Geolocation
@@ -2220,6 +2557,352 @@ classes:
         slot_uri: schema:spatialCoverage
     class_uri: schema:Dataset
     tree_root: true
+  Geometry:
+    name: Geometry
+    definition_uri: https://w3id.org/linkml/geodata/Geometry
+    description: "Abstract root of the OGC Simple Features geometry type hierarchy\
+      \ (OGC 06-103r4, \xA76.1.2). Every geometry has a spatial reference system (SRID)\
+      \ and intrinsic dimension properties. Subclasses specialise by topological dimension\
+      \ and structure."
+    from_schema: https://w3id.org/linkml/geodata
+    mappings:
+    - sf:Geometry
+    abstract: true
+    slots:
+    - dimension
+    - coordinate_dimension
+    - spatial_dimension
+    - is_empty
+    - is_simple
+    - srid
+    - geom_wkt
+    class_uri: sf:Geometry
+  Point:
+    name: Point
+    definition_uri: https://w3id.org/linkml/geodata/Point
+    description: "A zero-dimensional geometry that occupies a single location in coordinate\
+      \ space. Coordinates are X (easting/longitude) and Y (northing/latitude), with\
+      \ optional Z (elevation) and M (measure). (OGC 06-103r4, \xA76.1.4)"
+    from_schema: https://w3id.org/linkml/geodata
+    mappings:
+    - sf:Point
+    is_a: Geometry
+    slots:
+    - coordinate_dimension
+    - spatial_dimension
+    - is_empty
+    - is_simple
+    - srid
+    - geom_wkt
+    - Point_x
+    - Point_y
+    - z
+    - m
+    - Point_dimension
+    slot_usage:
+      x:
+        name: x
+        required: true
+      y:
+        name: y
+        required: true
+      dimension:
+        name: dimension
+        ifabsent: int(0)
+    class_uri: sf:Point
+  Curve:
+    name: Curve
+    definition_uri: https://w3id.org/linkml/geodata/Curve
+    description: "Abstract one-dimensional geometry whose points form a continuous\
+      \ sequence. A Curve is simple if it does not pass through the same point twice,\
+      \ and closed if its start and end points coincide. (OGC 06-103r4, \xA76.1.6)"
+    from_schema: https://w3id.org/linkml/geodata
+    mappings:
+    - sf:Curve
+    is_a: Geometry
+    abstract: true
+    slots:
+    - coordinate_dimension
+    - spatial_dimension
+    - is_empty
+    - is_simple
+    - srid
+    - geom_wkt
+    - curve_length
+    - is_closed
+    - is_ring
+    - Curve_dimension
+    slot_usage:
+      dimension:
+        name: dimension
+        ifabsent: int(1)
+    class_uri: sf:Curve
+  LineString:
+    name: LineString
+    definition_uri: https://w3id.org/linkml/geodata/LineString
+    description: "A Curve with linear interpolation between consecutive points. Defined\
+      \ by an ordered sequence of two or more Points. A LineString with exactly two\
+      \ points is a Line; a closed, simple LineString is a LinearRing. (OGC 06-103r4,\
+      \ \xA76.1.7)"
+    from_schema: https://w3id.org/linkml/geodata
+    mappings:
+    - sf:LineString
+    is_a: Curve
+    slots:
+    - coordinate_dimension
+    - spatial_dimension
+    - is_empty
+    - is_simple
+    - srid
+    - geom_wkt
+    - curve_length
+    - is_closed
+    - is_ring
+    - Curve_dimension
+    - num_points
+    class_uri: sf:LineString
+  Line:
+    name: Line
+    definition_uri: https://w3id.org/linkml/geodata/Line
+    description: "A LineString with exactly two Points. (OGC 06-103r4, \xA76.1.8)"
+    from_schema: https://w3id.org/linkml/geodata
+    mappings:
+    - sf:Line
+    is_a: LineString
+    slots:
+    - coordinate_dimension
+    - spatial_dimension
+    - is_empty
+    - is_simple
+    - srid
+    - geom_wkt
+    - curve_length
+    - is_closed
+    - is_ring
+    - Curve_dimension
+    - num_points
+    class_uri: sf:Line
+  LinearRing:
+    name: LinearRing
+    definition_uri: https://w3id.org/linkml/geodata/LinearRing
+    description: "A closed, simple LineString \u2014 start and end points are identical\
+      \ and the curve does not self-intersect. Used as the boundary of a Polygon or\
+      \ CurvePolygon. (OGC 06-103r4, \xA76.1.8)"
+    from_schema: https://w3id.org/linkml/geodata
+    mappings:
+    - sf:LinearRing
+    is_a: LineString
+    slots:
+    - coordinate_dimension
+    - spatial_dimension
+    - is_empty
+    - is_simple
+    - srid
+    - geom_wkt
+    - curve_length
+    - is_closed
+    - is_ring
+    - Curve_dimension
+    - num_points
+    class_uri: sf:LinearRing
+  Surface:
+    name: Surface
+    definition_uri: https://w3id.org/linkml/geodata/Surface
+    description: "Abstract two-dimensional geometry. Its area and perimeter are computed\
+      \ in the units of the associated spatial reference system. (OGC 06-103r4, \xA7\
+      6.1.9)"
+    from_schema: https://w3id.org/linkml/geodata
+    mappings:
+    - sf:Surface
+    is_a: Geometry
+    abstract: true
+    slots:
+    - coordinate_dimension
+    - spatial_dimension
+    - is_empty
+    - is_simple
+    - srid
+    - geom_wkt
+    - area
+    - perimeter
+    - Surface_dimension
+    slot_usage:
+      dimension:
+        name: dimension
+        ifabsent: int(2)
+    class_uri: sf:Surface
+  CurvePolygon:
+    name: CurvePolygon
+    definition_uri: https://w3id.org/linkml/geodata/CurvePolygon
+    description: "A planar surface defined by one exterior boundary ring and zero\
+      \ or more interior boundary rings (holes). Boundary rings may be any Curve subtype;\
+      \ for the common case of linear rings see Polygon. (OGC 06-103r4, \xA76.1.10)"
+    from_schema: https://w3id.org/linkml/geodata
+    mappings:
+    - sf:CurvePolygon
+    is_a: Surface
+    slots:
+    - coordinate_dimension
+    - spatial_dimension
+    - is_empty
+    - is_simple
+    - srid
+    - geom_wkt
+    - area
+    - perimeter
+    - Surface_dimension
+    - num_interior_rings
+    class_uri: sf:CurvePolygon
+  Polygon:
+    name: Polygon
+    definition_uri: https://w3id.org/linkml/geodata/Polygon
+    description: "A CurvePolygon whose boundary rings are all LinearRings. The most\
+      \ common planar surface type; directly corresponds to the WKT POLYGON construct.\
+      \ (OGC 06-103r4, \xA76.1.11)"
+    from_schema: https://w3id.org/linkml/geodata
+    mappings:
+    - sf:Polygon
+    is_a: CurvePolygon
+    slots:
+    - coordinate_dimension
+    - spatial_dimension
+    - is_empty
+    - is_simple
+    - srid
+    - geom_wkt
+    - area
+    - perimeter
+    - Surface_dimension
+    - num_interior_rings
+    class_uri: sf:Polygon
+  GeometryCollection:
+    name: GeometryCollection
+    definition_uri: https://w3id.org/linkml/geodata/GeometryCollection
+    description: "A heterogeneous collection of zero or more Geometry objects. Component\
+      \ geometries may be of any type (including nested collections). Specialised\
+      \ homogeneous subtypes are MultiPoint, MultiCurve, and MultiSurface. (OGC 06-103r4,\
+      \ \xA76.1.12)"
+    from_schema: https://w3id.org/linkml/geodata
+    mappings:
+    - sf:GeometryCollection
+    is_a: Geometry
+    slots:
+    - dimension
+    - coordinate_dimension
+    - spatial_dimension
+    - is_empty
+    - is_simple
+    - srid
+    - geom_wkt
+    - num_geometries
+    class_uri: sf:GeometryCollection
+  MultiPoint:
+    name: MultiPoint
+    definition_uri: https://w3id.org/linkml/geodata/MultiPoint
+    description: "A GeometryCollection whose elements are all Points. It is simple\
+      \ if no two Points are coincident (spatially equal). (OGC 06-103r4, \xA76.1.13)"
+    from_schema: https://w3id.org/linkml/geodata
+    mappings:
+    - sf:MultiPoint
+    is_a: GeometryCollection
+    slots:
+    - dimension
+    - coordinate_dimension
+    - spatial_dimension
+    - is_empty
+    - is_simple
+    - srid
+    - geom_wkt
+    - num_geometries
+    class_uri: sf:MultiPoint
+  MultiCurve:
+    name: MultiCurve
+    definition_uri: https://w3id.org/linkml/geodata/MultiCurve
+    description: "Abstract GeometryCollection whose elements are all Curves. It is\
+      \ closed if every element Curve is closed, and simple if no two elements cross.\
+      \ (OGC 06-103r4, \xA76.1.14)"
+    from_schema: https://w3id.org/linkml/geodata
+    mappings:
+    - sf:MultiCurve
+    is_a: GeometryCollection
+    abstract: true
+    slots:
+    - dimension
+    - coordinate_dimension
+    - spatial_dimension
+    - is_empty
+    - is_simple
+    - srid
+    - geom_wkt
+    - num_geometries
+    - curve_length
+    - is_closed
+    class_uri: sf:MultiCurve
+  MultiLineString:
+    name: MultiLineString
+    definition_uri: https://w3id.org/linkml/geodata/MultiLineString
+    description: "A MultiCurve whose elements are all LineStrings. (OGC 06-103r4,\
+      \ \xA76.1.15)"
+    from_schema: https://w3id.org/linkml/geodata
+    mappings:
+    - sf:MultiLineString
+    is_a: MultiCurve
+    slots:
+    - dimension
+    - coordinate_dimension
+    - spatial_dimension
+    - is_empty
+    - is_simple
+    - srid
+    - geom_wkt
+    - num_geometries
+    - curve_length
+    - is_closed
+    class_uri: sf:MultiLineString
+  MultiSurface:
+    name: MultiSurface
+    definition_uri: https://w3id.org/linkml/geodata/MultiSurface
+    description: "Abstract GeometryCollection whose elements are all Surfaces. (OGC\
+      \ 06-103r4, \xA76.1.16)"
+    from_schema: https://w3id.org/linkml/geodata
+    mappings:
+    - sf:MultiSurface
+    is_a: GeometryCollection
+    abstract: true
+    slots:
+    - dimension
+    - coordinate_dimension
+    - spatial_dimension
+    - is_empty
+    - is_simple
+    - srid
+    - geom_wkt
+    - num_geometries
+    - area
+    - perimeter
+    class_uri: sf:MultiSurface
+  MultiPolygon:
+    name: MultiPolygon
+    definition_uri: https://w3id.org/linkml/geodata/MultiPolygon
+    description: "A MultiSurface whose elements are all Polygons. The interiors of\
+      \ any two component Polygons must not intersect; their boundaries may touch\
+      \ only at a finite number of points. (OGC 06-103r4, \xA76.1.17)"
+    from_schema: https://w3id.org/linkml/geodata
+    mappings:
+    - sf:MultiPolygon
+    is_a: MultiSurface
+    slots:
+    - dimension
+    - coordinate_dimension
+    - spatial_dimension
+    - is_empty
+    - is_simple
+    - srid
+    - geom_wkt
+    - num_geometries
+    - area
+    - perimeter
+    class_uri: sf:MultiPolygon
   MicroschemaDefinition:
     name: MicroschemaDefinition
     definition_uri: https://w3id.org/linkml/linkml-microschema-profile/MicroschemaDefinition
@@ -2319,7 +3002,7 @@ classes:
     class_uri: https://w3id.org/linkml/linkml-microschema-profile/CodedValue
 metamodel_version: 1.11.0
 source_file: geodata.yaml
-source_file_date: '2026-11-17T15:47:58'
-source_file_size: 24157
-generation_date: '2026-11-17T15:48:06'
+source_file_date: '2026-12-11T15:10:40'
+source_file_size: 32879
+generation_date: '2026-12-11T15:10:49'
 
