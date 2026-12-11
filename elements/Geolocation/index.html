@@ -286,7 +286,7 @@
 <div class="md-content" data-md-component="content">
 <article class="md-content__inner md-typeset">
 <h1 id="class-geolocation">Class: Geolocation</h1>
-<p><em>A spatial location expressed as a point, geometry, or named feature. At least one of (latitude + longitude), wkt_geometry, geometry, or place_uri MUST be provided.</em></p>
+<p><em>A spatial location expressed as a point, geometry, or named feature. At least one of (latitude + longitude), geometry, or place_uri MUST be provided.</em></p>
 <div>
 <p>URI: <a href="http://www.opengis.net/ont/geosparql#Feature">geo:Feature</a></p>
 <pre class="mermaid"><code> classDiagram
@@ -312,8 +312,6 @@
       Geolocation : longitude
 
       Geolocation : place_uri
-
-      Geolocation : wkt_geometry
 
 </code></pre>
 <!-- no inheritance hierarchy -->
@@ -359,12 +357,6 @@
 <td><a href="../altitude/">altitude</a></td>
 <td>0..1 <br/> <a href="../Float/">Float</a></td>
 <td>Altitude above the WGS84 ellipsoid, in metres</td>
-<td>direct</td>
-</tr>
-<tr>
-<td><a href="../wkt_geometry/">wkt_geometry</a></td>
-<td>0..1 <br/> <a href="../WKTLiteral/">WKTLiteral</a></td>
-<td>Geometry (point, line, polygon, bounding box, etc</td>
 <td>direct</td>
 </tr>
 <tr>
@@ -472,14 +464,12 @@
 <details>
 <div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Geolocation</span>
 <span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A spatial location expressed as a point, geometry, or named feature.</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">At least one of (latitude + longitude), wkt_geometry, geometry, or place_uri MUST</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">be provided.</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">At least one of (latitude + longitude), geometry, or place_uri MUST be provided.</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/linkml/geodata</span>
 <span class="nt">slots</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">latitude</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">longitude</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">altitude</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">wkt_geometry</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">geometry</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">place_uri</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">coordinate_system</span>
@@ -490,8 +480,7 @@
 <details>
 <div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Geolocation</span>
 <span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A spatial location expressed as a point, geometry, or named feature.</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">At least one of (latitude + longitude), wkt_geometry, geometry, or place_uri MUST</span>
-<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">be provided.</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">At least one of (latitude + longitude), geometry, or place_uri MUST be provided.</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/linkml/geodata</span>
 <span class="nt">attributes</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">latitude</span><span class="p">:</span>
@@ -528,17 +517,6 @@
 <span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Geolocation</span>
 <span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">float</span>
-<span class="w">  </span><span class="nt">wkt_geometry</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">wkt_geometry</span>
-<span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Geometry (point, line, polygon, bounding box, etc.) encoded as a</span>
-<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">WKT literal. Use for transects, polygonal areas, or when a point is insufficient.</span>
-<span class="w">    </span><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/linkml/geodata</span>
-<span class="w">    </span><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
-<span class="w">    </span><span class="nt">slot_uri</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">geo:asWKT</span>
-<span class="w">    </span><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Geolocation</span>
-<span class="w">    </span><span class="nt">domain_of</span><span class="p">:</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Geolocation</span>
-<span class="w">    </span><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">WKTLiteral</span>
 <span class="w">  </span><span class="nt">geometry</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">geometry</span>
 <span class="w">    </span><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Typed OGC Simple Features geometry for this location (geo:hasGeometry).</span>

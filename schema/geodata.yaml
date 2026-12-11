@@ -789,9 +789,6 @@ slots:
     mappings:
     - geo:asWKT
     slot_uri: geo:asWKT
-    owner: Geolocation
-    domain_of:
-    - Geolocation
     range: WKTLiteral
   geometry:
     name: geometry
@@ -2285,8 +2282,7 @@ classes:
     name: Geolocation
     definition_uri: https://w3id.org/linkml/geodata/Geolocation
     description: A spatial location expressed as a point, geometry, or named feature.
-      At least one of (latitude + longitude), wkt_geometry, geometry, or place_uri
-      MUST be provided.
+      At least one of (latitude + longitude), geometry, or place_uri MUST be provided.
     from_schema: https://w3id.org/linkml/geodata
     mappings:
     - geo:Feature
@@ -2294,7 +2290,6 @@ classes:
     - latitude
     - longitude
     - altitude
-    - wkt_geometry
     - geometry
     - place_uri
     - coordinate_system
@@ -3021,7 +3016,7 @@ classes:
     class_uri: https://w3id.org/linkml/linkml-microschema-profile/CodedValue
 metamodel_version: 1.11.0
 source_file: geodata.yaml
-source_file_date: '2026-12-11T15:31:17'
-source_file_size: 33550
-generation_date: '2026-12-11T15:31:25'
+source_file_date: '2026-12-11T15:33:31'
+source_file_size: 33515
+generation_date: '2026-12-11T15:33:38'
 
