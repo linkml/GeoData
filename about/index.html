@@ -606,7 +606,12 @@ MIxS <code>env_medium</code> without translation.</p>
 <p><strong>OGC Simple Features for geometry.</strong> The geometry type hierarchy from OGC
 06-103r4 (Figure 1) is implemented as first-class LinkML classes mapped to
 <code>sf:</code> URIs. This complements GeoSPARQL (<code>geo:Feature → geo:hasGeometry →
-geo:Geometry</code>) and allows typed spatial reasoning beyond plain WKT strings.</p>
+geo:Geometry</code>) and allows typed spatial reasoning beyond plain WKT strings.
+Every <code>Geometry</code> subclass carries four serialisation slots using GeoSPARQL 1.1
+property URIs: <code>geom_wkt</code> (<code>geo:asWKT</code>), <code>geom_geojson</code> (<code>geo:asGeoJSON</code>,
+RFC 7946, longitude-first coordinate order), <code>geom_wkb</code> (<code>geo:asWKB</code>,
+base64-encoded WKB for GeoParquet), and <code>bbox</code> (<code>geo:hasBoundingBox</code>,
+<code>[minLon, minLat, maxLon, maxLat]</code>).</p>
 <p><strong>QUDT for units.</strong> The <code>unit</code> slot accepts QUDT unit URIs/CURIEs
 (<code>unit:DEG_C</code>, <code>unit:M-PER-SEC</code>, etc.) directly. QUDT is machine-readable,
 covers the full range of scientific units, and is linked to SI definitions.</p>
