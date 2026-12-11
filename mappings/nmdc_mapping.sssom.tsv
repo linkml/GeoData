@@ -1,0 +1,73 @@
+# ---
+# mapping_set_id: https://w3id.org/linkml/geodata/mappings/nmdc
+# mapping_set_title: "GeoData to NMDC Mapping"
+# mapping_set_version: "0.1.0"
+# license: https://creativecommons.org/publicdomain/zero/1.0/
+# mapping_date: "2026-12-11"
+# comment: >-
+#   Maps GeoData schema classes and slots to the National Microbiome Data
+#   Collaborative (NMDC) schema and the Minimum Information about any (x)
+#   Sequence (MIxS) standard it incorporates. NMDC is primarily an omics /
+#   microbiome schema; mappings to earth science observation concepts are
+#   therefore often closeMatch or broadMatch rather than exactMatch.
+#   Section 1: class mappings. Section 2: slot mappings, with particular
+#   attention to the MIxS environmental context triad (env_broad_scale,
+#   env_local_scale, env_medium) and their relationship to gd:matrix.
+#   Section 3: notes on ENVO terms shared between the two schemas — both
+#   gd:MatrixEnum and mixs:env_medium use ENVO environmental material terms,
+#   so no cross-vocabulary translation is required; the alignment is noted
+#   here for documentation purposes.
+# curie_map:
+#   gd: "https://w3id.org/linkml/geodata/"
+#   nmdc: "https://w3id.org/nmdc/"
+#   mixs: "https://w3id.org/mixs/"
+#   sosa: "http://www.w3.org/ns/sosa/"
+#   prov: "http://www.w3.org/ns/prov#"
+#   ENVO: "http://purl.obolibrary.org/obo/ENVO_"
+#   skos: "http://www.w3.org/2004/02/skos/core#"
+#   semapv: "https://w3id.org/semapv/vocab/vocab/"
+# ---
+subject_id	subject_label	predicate_id	object_id	object_label	mapping_justification	comment
+# --- Section 1: Class mappings ---
+gd:Specimen	Specimen	skos:closeMatch	nmdc:Biosample	Biosample	semapv:ManualMappingCuration	NMDC Biosample covers environmental samples (soil, water, sediment) in addition to biological specimens; closeMatch because NMDC Biosample is broader and omics-centric
+gd:Dataset	Dataset	skos:closeMatch	nmdc:Study	Study	semapv:ManualMappingCuration	Both aggregate observational data and carry provenance; NMDC Study is research-project scoped whereas gd:Dataset is a data product
+gd:MeasurementCollection	MeasurementCollection	skos:broadMatch	nmdc:DataObject	DataObject	semapv:ManualMappingCuration	A collection of measurements produces data files represented as nmdc:DataObject; broadMatch because DataObject is a file/output concept
+gd:TimeSeries	TimeSeries	skos:broadMatch	nmdc:DataObject	DataObject	semapv:ManualMappingCuration	Time-ordered measurement collection; closest NMDC concept is a DataObject produced by a workflow
+gd:Measurement	Measurement	skos:broadMatch	nmdc:DataObject	DataObject	semapv:ManualMappingCuration	Single measurement has no direct NMDC equivalent; NMDC focuses on omics processing outputs rather than individual instrument readings
+# --- Section 2: Slot mappings ---
+gd:specimen_id	specimen_id	skos:closeMatch	nmdc:id	id	semapv:ManualMappingCuration	Local specimen identifier; nmdc:id is the primary URI identifier for a Biosample
+gd:igsn	igsn	skos:closeMatch	nmdc:alternative_identifiers	alternative_identifiers	semapv:ManualMappingCuration	IGSN URI as an alternative persistent identifier alongside the primary nmdc:id
+gd:label	label	skos:exactMatch	nmdc:name	name	semapv:ManualMappingCuration	Human-readable name for the specimen or dataset
+gd:description	description	skos:exactMatch	nmdc:description	description	semapv:ManualMappingCuration	Free-text description
+gd:matrix	matrix	skos:exactMatch	mixs:env_medium	env_medium	semapv:ManualMappingCuration	Both use ENVO environmental material terms (subclasses of ENVO:00010483); no cross-vocabulary translation needed — the same ENVO CURIE is valid in both schemas
+gd:matrix	matrix	skos:broadMatch	mixs:env_broad_scale	env_broad_scale	semapv:ManualMappingCuration	env_broad_scale captures biome-level context (broader than matrix); gd:matrix has no direct biome-level equivalent
+gd:matrix	matrix	skos:broadMatch	mixs:env_local_scale	env_local_scale	semapv:ManualMappingCuration	env_local_scale captures local habitat (more specific than biome but potentially overlapping with matrix); no direct gd equivalent
+gd:latitude	latitude	skos:closeMatch	mixs:lat_lon	lat_lon	semapv:ManualMappingCuration	MIxS lat_lon is a combined "decimal latitude;decimal longitude" string; gd:latitude is a separate float slot
+gd:longitude	longitude	skos:closeMatch	mixs:lat_lon	lat_lon	semapv:ManualMappingCuration	MIxS lat_lon is a combined "decimal latitude;decimal longitude" string; gd:longitude is a separate float slot
+gd:altitude	altitude	skos:exactMatch	mixs:alt	alt	semapv:ManualMappingCuration	Altitude above reference in metres
+gd:elevation	elevation	skos:exactMatch	mixs:elev	elev	semapv:ManualMappingCuration	Elevation above reference datum in metres
+gd:depth	depth	skos:exactMatch	mixs:depth	depth	semapv:ManualMappingCuration	Depth below surface in metres; both use positive-downward convention
+gd:collection_time	collection_time	skos:exactMatch	mixs:collection_date	collection_date	semapv:ManualMappingCuration	ISO 8601 date/time of specimen collection
+gd:collected_by	collected_by	skos:closeMatch	nmdc:collected_by	collected_by	semapv:ManualMappingCuration	Person or organisation who collected the sample
+gd:collection_location	collection_location	skos:closeMatch	mixs:geo_loc_name	geo_loc_name	semapv:ManualMappingCuration	Geographic location of collection; MIxS geo_loc_name is a controlled text value (e.g. "USA: California") whereas gd:collection_location is a Geolocation object
+gd:geolocation	geolocation	skos:closeMatch	nmdc:collected_from	collected_from	semapv:ManualMappingCuration	Spatial location associated with the observation or specimen
+gd:repository	repository	skos:closeMatch	nmdc:part_of	part_of	semapv:ManualMappingCuration	Holding institution; NMDC part_of links a Biosample to its Study/repository context
+gd:preparation_method	preparation_method	skos:closeMatch	nmdc:preparation	preparation	semapv:ManualMappingCuration	How the specimen was prepared for analysis
+gd:material	material	skos:closeMatch	mixs:env_medium	env_medium	semapv:ManualMappingCuration	Bulk material using iSamples Material vocabulary; env_medium uses ENVO terms which overlap substantially
+gd:project	project	skos:closeMatch	nmdc:part_of	part_of	semapv:ManualMappingCuration	Project or programme; NMDC part_of links data to a Study
+gd:dataset_id	dataset_id	skos:closeMatch	nmdc:id	id	semapv:ManualMappingCuration	Globally unique dataset identifier; nmdc:id on a Study
+gd:creator	creator	skos:closeMatch	nmdc:principal_investigator	principal_investigator	semapv:ManualMappingCuration	Person or organisation that created the dataset; NMDC PI is the lead researcher on a Study
+gd:license	license	skos:exactMatch	nmdc:license	license	semapv:ManualMappingCuration	URI of the license governing use of the data
+gd:measurement_type	measurement_type	skos:broadMatch	nmdc:has_output	has_output	semapv:ManualMappingCuration	Measured property type; no direct NMDC equivalent — NMDC tracks data products (DataObject) rather than named observation properties
+gd:instrument	instrument	skos:closeMatch	nmdc:instrument_used	instrument_used	semapv:ManualMappingCuration	Instrument or analytical method used for the measurement
+gd:observer	observer	skos:closeMatch	nmdc:collected_by	collected_by	semapv:ManualMappingCuration	Person who made the observation; overlaps with collected_by in NMDC
+gd:quality_flag	quality_flag	skos:broadMatch	nmdc:qc_status	qc_status	semapv:ManualMappingCuration	QA/QC status; nmdc:qc_status is pass/fail whereas gd:quality_flag has richer vocabulary
+# --- Section 3: Shared ENVO terms (env_medium ↔ matrix) ---
+# Both gd:MatrixEnum (via reachable_from ENVO:00010483) and mixs:env_medium
+# accept ENVO environmental material CURIEs. No translation is needed —
+# the same ENVO term (e.g. ENVO:00001998 for soil) is valid in both
+# schemas. The mappings below document this shared vocabulary alignment.
+ENVO:00001998	soil	skos:exactMatch	ENVO:00001998	soil	semapv:ManualMappingCuration	ENVO:00001998 "soil" is used identically in gd:MatrixEnum and mixs:env_medium
+ENVO:01000155	sediment	skos:exactMatch	ENVO:01000155	sediment	semapv:ManualMappingCuration	ENVO:01000155 "sediment" is used identically in both schemas; verify ENVO code
+ENVO:00002006	liquid water	skos:exactMatch	ENVO:00002006	liquid water	semapv:ManualMappingCuration	ENVO:00002006 "liquid water" used identically; verify ENVO code
+ENVO:00002005	air	skos:exactMatch	ENVO:00002005	air	semapv:ManualMappingCuration	ENVO:00002005 tentatively "air"; used identically in both schemas; verify ENVO code
