@@ -1,0 +1,1886 @@
+@prefix TIME: <http://www.w3.org/2006/time#> .
+@prefix gd: <https://w3id.org/linkml/geodata/> .
+@prefix geo: <http://www.opengis.net/ont/geosparql#> .
+@prefix isam: <https://w3id.org/isample/> .
+@prefix msot: <https://w3id.org/isample/vocabulary/materialsampleobjecttype/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema1: <http://schema.org/> .
+@prefix sf: <http://www.opengis.net/ont/sf#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+schema1:Dataset a sh:NodeShape ;
+    rdfs:comment "A named, curated collection of Measurements, TimeSeries, and/or AggregateObservations. Maps to schema:Dataset and gl:Dataset." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property [ sh:class sosa:Observation ;
+            sh:description "Measurement objects belonging to this collection." ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:order 3 ;
+            sh:path gd:measurements ],
+        [ sh:description "Digital Object Identifier for this dataset release." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:order 13 ;
+            sh:path gd:doi ],
+        [ sh:class sosa:ObservationCollection ;
+            sh:description "MeasurementCollection objects (TimeSeries, Profile, Transect, etc.) included in this dataset." ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:order 4 ;
+            sh:path gd:collections ],
+        [ sh:datatype geo:wktLiteral ;
+            sh:description "Overall spatial coverage of the dataset (WKT bounding box or polygon)." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 7 ;
+            sh:path schema1:spatialCoverage ],
+        [ sh:datatype xsd:string ;
+            sh:description "Version identifier (e.g. \"1.0.0\" or \"2024-01\")." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 12 ;
+            sh:path schema1:version ],
+        [ sh:class sosa:Observation ;
+            sh:description "AggregateObservation objects included in this dataset." ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:order 5 ;
+            sh:path gd:aggregate_observations ],
+        [ sh:datatype xsd:string ;
+            sh:description "Organisation that published or distributes the dataset." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 9 ;
+            sh:path schema1:publisher ],
+        [ sh:description "Globally unique identifier for the dataset (URI or DOI)." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:order 0 ;
+            sh:path schema1:identifier ],
+        [ sh:class TIME:ProperInterval ;
+            sh:description "Overall temporal coverage of the dataset." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:order 6 ;
+            sh:path schema1:temporalCoverage ],
+        [ sh:datatype xsd:string ;
+            sh:description "Keywords or subject terms describing the dataset content." ;
+            sh:nodeKind sh:Literal ;
+            sh:order 11 ;
+            sh:path schema1:keywords ],
+        [ sh:description "URI of the license governing use of this entity." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:order 10 ;
+            sh:path schema1:license ],
+        [ sh:datatype xsd:string ;
+            sh:description "Person or organisation that created the dataset." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 8 ;
+            sh:path schema1:creator ],
+        [ sh:datatype xsd:string ;
+            sh:description "Free-text description of this entity." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 2 ;
+            sh:path schema1:description ],
+        [ sh:datatype xsd:string ;
+            sh:description "Human-readable title of the dataset." ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 1 ;
+            sh:path schema1:name ] ;
+    sh:targetClass schema1:Dataset .
+
+sf:Curve a sh:NodeShape ;
+    rdfs:comment "Abstract one-dimensional geometry whose points form a continuous sequence. A Curve is simple if it does not pass through the same point twice, and closed if its start and end points coincide. (OGC 06-103r4, §6.1.6)" ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type sf:numPoints ) ;
+    sh:property [ sh:datatype xsd:boolean ;
+            sh:description "True if the geometry is empty (contains no points)." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 6 ;
+            sh:path sf:isEmpty ],
+        [ sh:datatype geo:wktLiteral ;
+            sh:description "Serialisation of this geometry as a WKT literal." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 9 ;
+            sh:path geo:asWKT ],
+        [ sh:datatype xsd:boolean ;
+            sh:description "True if the geometry has no anomalous geometric points such as self-intersection or self-tangency." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 7 ;
+            sh:path sf:isSimple ],
+        [ sh:datatype xsd:integer ;
+            sh:defaultValue 4326 ;
+            sh:description "Spatial Reference System Identifier (SRID). Defaults to 4326 (WGS84)." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 8 ;
+            sh:path sf:SRID ],
+        [ sh:datatype xsd:integer ;
+            sh:description "Number of coordinate axes (2 for XY, 3 for XYZ or XYM, 4 for XYZM)." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 4 ;
+            sh:path sf:coordinateDimension ],
+        [ sh:datatype xsd:integer ;
+            sh:description "Number of spatial (non-measure) coordinate axes (2 or 3)." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 5 ;
+            sh:path sf:spatialDimension ],
+        [ sh:datatype xsd:boolean ;
+            sh:description "True if the curve is both closed and simple (a linear ring)." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 2 ;
+            sh:path sf:isRing ],
+        [ sh:datatype xsd:float ;
+            sh:description "Length of the curve in the units of the spatial reference system." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 0 ;
+            sh:path sf:length ],
+        [ sh:datatype xsd:integer ;
+            sh:defaultValue 1 ;
+            sh:description "The inherent dimension of the geometry: 0 for Point/MultiPoint, 1 for Curve/MultiCurve, 2 for Surface/MultiSurface, -1 for empty geometry." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 3 ;
+            sh:path sf:dimension ],
+        [ sh:datatype xsd:boolean ;
+            sh:description "True if the curve (or multi-curve) is closed, i.e. start point equals end point." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 1 ;
+            sh:path sf:isClosed ] ;
+    sh:targetClass sf:Curve .
+
+sf:CurvePolygon a sh:NodeShape ;
+    rdfs:comment "A planar surface defined by one exterior boundary ring and zero or more interior boundary rings (holes). Boundary rings may be any Curve subtype; for the common case of linear rings see Polygon. (OGC 06-103r4, §6.1.10)" ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property [ sh:datatype xsd:float ;
+            sh:description "Area of the surface in the squared units of the spatial reference system." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 1 ;
+            sh:path sf:area ],
+        [ sh:datatype xsd:float ;
+            sh:description "Perimeter of the surface in the units of the spatial reference system." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 2 ;
+            sh:path sf:perimeter ],
+        [ sh:datatype xsd:integer ;
+            sh:description "Number of coordinate axes (2 for XY, 3 for XYZ or XYM, 4 for XYZM)." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 4 ;
+            sh:path sf:coordinateDimension ],
+        [ sh:datatype xsd:integer ;
+            sh:defaultValue 2 ;
+            sh:description "The inherent dimension of the geometry: 0 for Point/MultiPoint, 1 for Curve/MultiCurve, 2 for Surface/MultiSurface, -1 for empty geometry." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 3 ;
+            sh:path sf:dimension ],
+        [ sh:datatype xsd:integer ;
+            sh:defaultValue 4326 ;
+            sh:description "Spatial Reference System Identifier (SRID). Defaults to 4326 (WGS84)." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 8 ;
+            sh:path sf:SRID ],
+        [ sh:datatype xsd:boolean ;
+            sh:description "True if the geometry has no anomalous geometric points such as self-intersection or self-tangency." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 7 ;
+            sh:path sf:isSimple ],
+        [ sh:datatype xsd:integer ;
+            sh:description "Number of spatial (non-measure) coordinate axes (2 or 3)." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 5 ;
+            sh:path sf:spatialDimension ],
+        [ sh:datatype xsd:integer ;
+            sh:description "Number of interior rings (holes) in a Polygon or CurvePolygon." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 0 ;
+            sh:path sf:numInteriorRing ],
+        [ sh:datatype geo:wktLiteral ;
+            sh:description "Serialisation of this geometry as a WKT literal." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 9 ;
+            sh:path geo:asWKT ],
+        [ sh:datatype xsd:boolean ;
+            sh:description "True if the geometry is empty (contains no points)." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 6 ;
+            sh:path sf:isEmpty ] ;
+    sh:targetClass sf:CurvePolygon .
+
+sf:GeometryCollection a sh:NodeShape ;
+    rdfs:comment "A heterogeneous collection of zero or more Geometry objects. Component geometries may be of any type (including nested collections). Specialised homogeneous subtypes are MultiPoint, MultiCurve, and MultiSurface. (OGC 06-103r4, §6.1.12)" ;
+    sh:closed true ;
+    sh:ignoredProperties ( sf:perimeter rdf:type sf:length sf:isClosed sf:area ) ;
+    sh:property [ sh:datatype xsd:boolean ;
+            sh:description "True if the geometry has no anomalous geometric points such as self-intersection or self-tangency." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 5 ;
+            sh:path sf:isSimple ],
+        [ sh:datatype geo:wktLiteral ;
+            sh:description "Serialisation of this geometry as a WKT literal." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 7 ;
+            sh:path geo:asWKT ],
+        [ sh:datatype xsd:integer ;
+            sh:description "The inherent dimension of the geometry: 0 for Point/MultiPoint, 1 for Curve/MultiCurve, 2 for Surface/MultiSurface, -1 for empty geometry." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 1 ;
+            sh:path sf:dimension ],
+        [ sh:datatype xsd:integer ;
+            sh:defaultValue 4326 ;
+            sh:description "Spatial Reference System Identifier (SRID). Defaults to 4326 (WGS84)." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 6 ;
+            sh:path sf:SRID ],
+        [ sh:datatype xsd:boolean ;
+            sh:description "True if the geometry is empty (contains no points)." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 4 ;
+            sh:path sf:isEmpty ],
+        [ sh:datatype xsd:integer ;
+            sh:description "Number of spatial (non-measure) coordinate axes (2 or 3)." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 3 ;
+            sh:path sf:spatialDimension ],
+        [ sh:datatype xsd:integer ;
+            sh:description "Number of component geometries in the collection." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 0 ;
+            sh:path sf:numGeometries ],
+        [ sh:datatype xsd:integer ;
+            sh:description "Number of coordinate axes (2 for XY, 3 for XYZ or XYM, 4 for XYZM)." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 2 ;
+            sh:path sf:coordinateDimension ] ;
+    sh:targetClass sf:GeometryCollection .
+
+sf:Line a sh:NodeShape ;
+    rdfs:comment "A LineString with exactly two Points. (OGC 06-103r4, §6.1.8)" ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property [ sh:datatype xsd:integer ;
+            sh:description "Number of coordinate axes (2 for XY, 3 for XYZ or XYM, 4 for XYZM)." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 5 ;
+            sh:path sf:coordinateDimension ],
+        [ sh:datatype xsd:boolean ;
+            sh:description "True if the geometry has no anomalous geometric points such as self-intersection or self-tangency." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 8 ;
+            sh:path sf:isSimple ],
+        [ sh:datatype xsd:float ;
+            sh:description "Length of the curve in the units of the spatial reference system." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 1 ;
+            sh:path sf:length ],
+        [ sh:datatype xsd:boolean ;
+            sh:description "True if the geometry is empty (contains no points)." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 7 ;
+            sh:path sf:isEmpty ],
+        [ sh:datatype xsd:boolean ;
+            sh:description "True if the curve is both closed and simple (a linear ring)." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 3 ;
+            sh:path sf:isRing ],
+        [ sh:datatype xsd:integer ;
+            sh:description "Number of points in the LineString (including start and end)." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 0 ;
+            sh:path sf:numPoints ],
+        [ sh:datatype geo:wktLiteral ;
+            sh:description "Serialisation of this geometry as a WKT literal." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 10 ;
+            sh:path geo:asWKT ],
+        [ sh:datatype xsd:integer ;
+            sh:description "Number of spatial (non-measure) coordinate axes (2 or 3)." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 6 ;
+            sh:path sf:spatialDimension ],
+        [ sh:datatype xsd:integer ;
+            sh:defaultValue 1 ;
+            sh:description "The inherent dimension of the geometry: 0 for Point/MultiPoint, 1 for Curve/MultiCurve, 2 for Surface/MultiSurface, -1 for empty geometry." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 4 ;
+            sh:path sf:dimension ],
+        [ sh:datatype xsd:boolean ;
+            sh:description "True if the curve (or multi-curve) is closed, i.e. start point equals end point." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 2 ;
+            sh:path sf:isClosed ],
+        [ sh:datatype xsd:integer ;
+            sh:defaultValue 4326 ;
+            sh:description "Spatial Reference System Identifier (SRID). Defaults to 4326 (WGS84)." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 9 ;
+            sh:path sf:SRID ] ;
+    sh:targetClass sf:Line .
+
+sf:LineString a sh:NodeShape ;
+    rdfs:comment "A Curve with linear interpolation between consecutive points. Defined by an ordered sequence of two or more Points. A LineString with exactly two points is a Line; a closed, simple LineString is a LinearRing. (OGC 06-103r4, §6.1.7)" ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property [ sh:datatype xsd:boolean ;
+            sh:description "True if the geometry is empty (contains no points)." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 7 ;
+            sh:path sf:isEmpty ],
+        [ sh:datatype geo:wktLiteral ;
+            sh:description "Serialisation of this geometry as a WKT literal." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 10 ;
+            sh:path geo:asWKT ],
+        [ sh:datatype xsd:integer ;
+            sh:defaultValue 1 ;
+            sh:description "The inherent dimension of the geometry: 0 for Point/MultiPoint, 1 for Curve/MultiCurve, 2 for Surface/MultiSurface, -1 for empty geometry." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 4 ;
+            sh:path sf:dimension ],
+        [ sh:datatype xsd:boolean ;
+            sh:description "True if the curve is both closed and simple (a linear ring)." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 3 ;
+            sh:path sf:isRing ],
+        [ sh:datatype xsd:integer ;
+            sh:defaultValue 4326 ;
+            sh:description "Spatial Reference System Identifier (SRID). Defaults to 4326 (WGS84)." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 9 ;
+            sh:path sf:SRID ],
+        [ sh:datatype xsd:integer ;
+            sh:description "Number of coordinate axes (2 for XY, 3 for XYZ or XYM, 4 for XYZM)." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 5 ;
+            sh:path sf:coordinateDimension ],
+        [ sh:datatype xsd:float ;
+            sh:description "Length of the curve in the units of the spatial reference system." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 1 ;
+            sh:path sf:length ],
+        [ sh:datatype xsd:integer ;
+            sh:description "Number of points in the LineString (including start and end)." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 0 ;
+            sh:path sf:numPoints ],
+        [ sh:datatype xsd:integer ;
+            sh:description "Number of spatial (non-measure) coordinate axes (2 or 3)." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 6 ;
+            sh:path sf:spatialDimension ],
+        [ sh:datatype xsd:boolean ;
+            sh:description "True if the curve (or multi-curve) is closed, i.e. start point equals end point." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 2 ;
+            sh:path sf:isClosed ],
+        [ sh:datatype xsd:boolean ;
+            sh:description "True if the geometry has no anomalous geometric points such as self-intersection or self-tangency." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 8 ;
+            sh:path sf:isSimple ] ;
+    sh:targetClass sf:LineString .
+
+sf:LinearRing a sh:NodeShape ;
+    rdfs:comment "A closed, simple LineString — start and end points are identical and the curve does not self-intersect. Used as the boundary of a Polygon or CurvePolygon. (OGC 06-103r4, §6.1.8)" ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property [ sh:datatype xsd:boolean ;
+            sh:description "True if the curve is both closed and simple (a linear ring)." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 3 ;
+            sh:path sf:isRing ],
+        [ sh:datatype geo:wktLiteral ;
+            sh:description "Serialisation of this geometry as a WKT literal." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 10 ;
+            sh:path geo:asWKT ],
+        [ sh:datatype xsd:integer ;
+            sh:description "Number of points in the LineString (including start and end)." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 0 ;
+            sh:path sf:numPoints ],
+        [ sh:datatype xsd:integer ;
+            sh:defaultValue 4326 ;
+            sh:description "Spatial Reference System Identifier (SRID). Defaults to 4326 (WGS84)." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 9 ;
+            sh:path sf:SRID ],
+        [ sh:datatype xsd:boolean ;
+            sh:description "True if the curve (or multi-curve) is closed, i.e. start point equals end point." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 2 ;
+            sh:path sf:isClosed ],
+        [ sh:datatype xsd:boolean ;
+            sh:description "True if the geometry has no anomalous geometric points such as self-intersection or self-tangency." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 8 ;
+            sh:path sf:isSimple ],
+        [ sh:datatype xsd:boolean ;
+            sh:description "True if the geometry is empty (contains no points)." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 7 ;
+            sh:path sf:isEmpty ],
+        [ sh:datatype xsd:integer ;
+            sh:defaultValue 1 ;
+            sh:description "The inherent dimension of the geometry: 0 for Point/MultiPoint, 1 for Curve/MultiCurve, 2 for Surface/MultiSurface, -1 for empty geometry." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 4 ;
+            sh:path sf:dimension ],
+        [ sh:datatype xsd:float ;
+            sh:description "Length of the curve in the units of the spatial reference system." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 1 ;
+            sh:path sf:length ],
+        [ sh:datatype xsd:integer ;
+            sh:description "Number of spatial (non-measure) coordinate axes (2 or 3)." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 6 ;
+            sh:path sf:spatialDimension ],
+        [ sh:datatype xsd:integer ;
+            sh:description "Number of coordinate axes (2 for XY, 3 for XYZ or XYM, 4 for XYZM)." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 5 ;
+            sh:path sf:coordinateDimension ] ;
+    sh:targetClass sf:LinearRing .
+
+sf:MultiCurve a sh:NodeShape ;
+    rdfs:comment "Abstract GeometryCollection whose elements are all Curves. It is closed if every element Curve is closed, and simple if no two elements cross. (OGC 06-103r4, §6.1.14)" ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property [ sh:datatype xsd:integer ;
+            sh:description "Number of component geometries in the collection." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 2 ;
+            sh:path sf:numGeometries ],
+        [ sh:datatype xsd:float ;
+            sh:description "Length of the curve in the units of the spatial reference system." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 0 ;
+            sh:path sf:length ],
+        [ sh:datatype xsd:integer ;
+            sh:defaultValue 4326 ;
+            sh:description "Spatial Reference System Identifier (SRID). Defaults to 4326 (WGS84)." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 8 ;
+            sh:path sf:SRID ],
+        [ sh:datatype xsd:boolean ;
+            sh:description "True if the curve (or multi-curve) is closed, i.e. start point equals end point." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 1 ;
+            sh:path sf:isClosed ],
+        [ sh:datatype xsd:integer ;
+            sh:description "Number of spatial (non-measure) coordinate axes (2 or 3)." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 5 ;
+            sh:path sf:spatialDimension ],
+        [ sh:datatype xsd:integer ;
+            sh:description "The inherent dimension of the geometry: 0 for Point/MultiPoint, 1 for Curve/MultiCurve, 2 for Surface/MultiSurface, -1 for empty geometry." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 3 ;
+            sh:path sf:dimension ],
+        [ sh:datatype geo:wktLiteral ;
+            sh:description "Serialisation of this geometry as a WKT literal." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 9 ;
+            sh:path geo:asWKT ],
+        [ sh:datatype xsd:boolean ;
+            sh:description "True if the geometry is empty (contains no points)." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 6 ;
+            sh:path sf:isEmpty ],
+        [ sh:datatype xsd:integer ;
+            sh:description "Number of coordinate axes (2 for XY, 3 for XYZ or XYM, 4 for XYZM)." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 4 ;
+            sh:path sf:coordinateDimension ],
+        [ sh:datatype xsd:boolean ;
+            sh:description "True if the geometry has no anomalous geometric points such as self-intersection or self-tangency." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 7 ;
+            sh:path sf:isSimple ] ;
+    sh:targetClass sf:MultiCurve .
+
+sf:MultiLineString a sh:NodeShape ;
+    rdfs:comment "A MultiCurve whose elements are all LineStrings. (OGC 06-103r4, §6.1.15)" ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property [ sh:datatype xsd:integer ;
+            sh:description "Number of spatial (non-measure) coordinate axes (2 or 3)." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 5 ;
+            sh:path sf:spatialDimension ],
+        [ sh:datatype xsd:boolean ;
+            sh:description "True if the curve (or multi-curve) is closed, i.e. start point equals end point." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 1 ;
+            sh:path sf:isClosed ],
+        [ sh:datatype xsd:integer ;
+            sh:defaultValue 4326 ;
+            sh:description "Spatial Reference System Identifier (SRID). Defaults to 4326 (WGS84)." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 8 ;
+            sh:path sf:SRID ],
+        [ sh:datatype xsd:boolean ;
+            sh:description "True if the geometry has no anomalous geometric points such as self-intersection or self-tangency." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 7 ;
+            sh:path sf:isSimple ],
+        [ sh:datatype geo:wktLiteral ;
+            sh:description "Serialisation of this geometry as a WKT literal." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 9 ;
+            sh:path geo:asWKT ],
+        [ sh:datatype xsd:integer ;
+            sh:description "The inherent dimension of the geometry: 0 for Point/MultiPoint, 1 for Curve/MultiCurve, 2 for Surface/MultiSurface, -1 for empty geometry." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 3 ;
+            sh:path sf:dimension ],
+        [ sh:datatype xsd:float ;
+            sh:description "Length of the curve in the units of the spatial reference system." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 0 ;
+            sh:path sf:length ],
+        [ sh:datatype xsd:boolean ;
+            sh:description "True if the geometry is empty (contains no points)." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 6 ;
+            sh:path sf:isEmpty ],
+        [ sh:datatype xsd:integer ;
+            sh:description "Number of component geometries in the collection." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 2 ;
+            sh:path sf:numGeometries ],
+        [ sh:datatype xsd:integer ;
+            sh:description "Number of coordinate axes (2 for XY, 3 for XYZ or XYM, 4 for XYZM)." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 4 ;
+            sh:path sf:coordinateDimension ] ;
+    sh:targetClass sf:MultiLineString .
+
+sf:MultiPoint a sh:NodeShape ;
+    rdfs:comment "A GeometryCollection whose elements are all Points. It is simple if no two Points are coincident (spatially equal). (OGC 06-103r4, §6.1.13)" ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property [ sh:datatype xsd:boolean ;
+            sh:description "True if the geometry has no anomalous geometric points such as self-intersection or self-tangency." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 5 ;
+            sh:path sf:isSimple ],
+        [ sh:datatype geo:wktLiteral ;
+            sh:description "Serialisation of this geometry as a WKT literal." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 7 ;
+            sh:path geo:asWKT ],
+        [ sh:datatype xsd:integer ;
+            sh:description "Number of coordinate axes (2 for XY, 3 for XYZ or XYM, 4 for XYZM)." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 2 ;
+            sh:path sf:coordinateDimension ],
+        [ sh:datatype xsd:integer ;
+            sh:description "The inherent dimension of the geometry: 0 for Point/MultiPoint, 1 for Curve/MultiCurve, 2 for Surface/MultiSurface, -1 for empty geometry." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 1 ;
+            sh:path sf:dimension ],
+        [ sh:datatype xsd:boolean ;
+            sh:description "True if the geometry is empty (contains no points)." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 4 ;
+            sh:path sf:isEmpty ],
+        [ sh:datatype xsd:integer ;
+            sh:description "Number of component geometries in the collection." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 0 ;
+            sh:path sf:numGeometries ],
+        [ sh:datatype xsd:integer ;
+            sh:description "Number of spatial (non-measure) coordinate axes (2 or 3)." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 3 ;
+            sh:path sf:spatialDimension ],
+        [ sh:datatype xsd:integer ;
+            sh:defaultValue 4326 ;
+            sh:description "Spatial Reference System Identifier (SRID). Defaults to 4326 (WGS84)." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 6 ;
+            sh:path sf:SRID ] ;
+    sh:targetClass sf:MultiPoint .
+
+sf:MultiPolygon a sh:NodeShape ;
+    rdfs:comment "A MultiSurface whose elements are all Polygons. The interiors of any two component Polygons must not intersect; their boundaries may touch only at a finite number of points. (OGC 06-103r4, §6.1.17)" ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property [ sh:datatype xsd:boolean ;
+            sh:description "True if the geometry is empty (contains no points)." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 6 ;
+            sh:path sf:isEmpty ],
+        [ sh:datatype xsd:integer ;
+            sh:description "Number of spatial (non-measure) coordinate axes (2 or 3)." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 5 ;
+            sh:path sf:spatialDimension ],
+        [ sh:datatype xsd:float ;
+            sh:description "Area of the surface in the squared units of the spatial reference system." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 0 ;
+            sh:path sf:area ],
+        [ sh:datatype geo:wktLiteral ;
+            sh:description "Serialisation of this geometry as a WKT literal." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 9 ;
+            sh:path geo:asWKT ],
+        [ sh:datatype xsd:float ;
+            sh:description "Perimeter of the surface in the units of the spatial reference system." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 1 ;
+            sh:path sf:perimeter ],
+        [ sh:datatype xsd:boolean ;
+            sh:description "True if the geometry has no anomalous geometric points such as self-intersection or self-tangency." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 7 ;
+            sh:path sf:isSimple ],
+        [ sh:datatype xsd:integer ;
+            sh:defaultValue 4326 ;
+            sh:description "Spatial Reference System Identifier (SRID). Defaults to 4326 (WGS84)." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 8 ;
+            sh:path sf:SRID ],
+        [ sh:datatype xsd:integer ;
+            sh:description "Number of coordinate axes (2 for XY, 3 for XYZ or XYM, 4 for XYZM)." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 4 ;
+            sh:path sf:coordinateDimension ],
+        [ sh:datatype xsd:integer ;
+            sh:description "Number of component geometries in the collection." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 2 ;
+            sh:path sf:numGeometries ],
+        [ sh:datatype xsd:integer ;
+            sh:description "The inherent dimension of the geometry: 0 for Point/MultiPoint, 1 for Curve/MultiCurve, 2 for Surface/MultiSurface, -1 for empty geometry." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 3 ;
+            sh:path sf:dimension ] ;
+    sh:targetClass sf:MultiPolygon .
+
+sf:MultiSurface a sh:NodeShape ;
+    rdfs:comment "Abstract GeometryCollection whose elements are all Surfaces. (OGC 06-103r4, §6.1.16)" ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property [ sh:datatype xsd:boolean ;
+            sh:description "True if the geometry is empty (contains no points)." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 6 ;
+            sh:path sf:isEmpty ],
+        [ sh:datatype xsd:integer ;
+            sh:defaultValue 4326 ;
+            sh:description "Spatial Reference System Identifier (SRID). Defaults to 4326 (WGS84)." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 8 ;
+            sh:path sf:SRID ],
+        [ sh:datatype xsd:float ;
+            sh:description "Perimeter of the surface in the units of the spatial reference system." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 1 ;
+            sh:path sf:perimeter ],
+        [ sh:datatype xsd:integer ;
+            sh:description "The inherent dimension of the geometry: 0 for Point/MultiPoint, 1 for Curve/MultiCurve, 2 for Surface/MultiSurface, -1 for empty geometry." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 3 ;
+            sh:path sf:dimension ],
+        [ sh:datatype xsd:integer ;
+            sh:description "Number of spatial (non-measure) coordinate axes (2 or 3)." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 5 ;
+            sh:path sf:spatialDimension ],
+        [ sh:datatype xsd:integer ;
+            sh:description "Number of coordinate axes (2 for XY, 3 for XYZ or XYM, 4 for XYZM)." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 4 ;
+            sh:path sf:coordinateDimension ],
+        [ sh:datatype xsd:boolean ;
+            sh:description "True if the geometry has no anomalous geometric points such as self-intersection or self-tangency." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 7 ;
+            sh:path sf:isSimple ],
+        [ sh:datatype geo:wktLiteral ;
+            sh:description "Serialisation of this geometry as a WKT literal." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 9 ;
+            sh:path geo:asWKT ],
+        [ sh:datatype xsd:integer ;
+            sh:description "Number of component geometries in the collection." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 2 ;
+            sh:path sf:numGeometries ],
+        [ sh:datatype xsd:float ;
+            sh:description "Area of the surface in the squared units of the spatial reference system." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 0 ;
+            sh:path sf:area ] ;
+    sh:targetClass sf:MultiSurface .
+
+sf:Point a sh:NodeShape ;
+    rdfs:comment "A zero-dimensional geometry that occupies a single location in coordinate space. Coordinates are X (easting/longitude) and Y (northing/latitude), with optional Z (elevation) and M (measure). (OGC 06-103r4, §6.1.4)" ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property [ sh:datatype xsd:float ;
+            sh:description "Measure coordinate (M value). Used for linear referencing or other domain-specific scalar values along a geometry." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 3 ;
+            sh:path sf:m ],
+        [ sh:datatype xsd:boolean ;
+            sh:description "True if the geometry is empty (contains no points)." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 7 ;
+            sh:path sf:isEmpty ],
+        [ sh:datatype geo:wktLiteral ;
+            sh:description "Serialisation of this geometry as a WKT literal." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 10 ;
+            sh:path geo:asWKT ],
+        [ sh:datatype xsd:float ;
+            sh:description "Z coordinate (height or depth). Present only in 3-D geometries." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 2 ;
+            sh:path sf:z ],
+        [ sh:datatype xsd:float ;
+            sh:description "Y coordinate (northing or latitude, depending on SRID)." ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 1 ;
+            sh:path sf:y ],
+        [ sh:datatype xsd:integer ;
+            sh:description "Number of spatial (non-measure) coordinate axes (2 or 3)." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 6 ;
+            sh:path sf:spatialDimension ],
+        [ sh:datatype xsd:float ;
+            sh:description "X coordinate (easting or longitude, depending on SRID)." ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 0 ;
+            sh:path sf:x ],
+        [ sh:datatype xsd:integer ;
+            sh:description "The inherent dimension of the geometry: 0 for Point/MultiPoint, 1 for Curve/MultiCurve, 2 for Surface/MultiSurface, -1 for empty geometry." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 4 ;
+            sh:path sf:dimension ],
+        [ sh:datatype xsd:integer ;
+            sh:description "Number of coordinate axes (2 for XY, 3 for XYZ or XYM, 4 for XYZM)." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 5 ;
+            sh:path sf:coordinateDimension ],
+        [ sh:datatype xsd:boolean ;
+            sh:description "True if the geometry has no anomalous geometric points such as self-intersection or self-tangency." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 8 ;
+            sh:path sf:isSimple ],
+        [ sh:datatype xsd:integer ;
+            sh:defaultValue 4326 ;
+            sh:description "Spatial Reference System Identifier (SRID). Defaults to 4326 (WGS84)." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 9 ;
+            sh:path sf:SRID ] ;
+    sh:targetClass sf:Point .
+
+sf:Polygon a sh:NodeShape ;
+    rdfs:comment "A CurvePolygon whose boundary rings are all LinearRings. The most common planar surface type; directly corresponds to the WKT POLYGON construct. (OGC 06-103r4, §6.1.11)" ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property [ sh:datatype xsd:integer ;
+            sh:description "Number of spatial (non-measure) coordinate axes (2 or 3)." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 5 ;
+            sh:path sf:spatialDimension ],
+        [ sh:datatype xsd:integer ;
+            sh:defaultValue 2 ;
+            sh:description "The inherent dimension of the geometry: 0 for Point/MultiPoint, 1 for Curve/MultiCurve, 2 for Surface/MultiSurface, -1 for empty geometry." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 3 ;
+            sh:path sf:dimension ],
+        [ sh:datatype geo:wktLiteral ;
+            sh:description "Serialisation of this geometry as a WKT literal." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 9 ;
+            sh:path geo:asWKT ],
+        [ sh:datatype xsd:integer ;
+            sh:description "Number of interior rings (holes) in a Polygon or CurvePolygon." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 0 ;
+            sh:path sf:numInteriorRing ],
+        [ sh:datatype xsd:float ;
+            sh:description "Area of the surface in the squared units of the spatial reference system." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 1 ;
+            sh:path sf:area ],
+        [ sh:datatype xsd:float ;
+            sh:description "Perimeter of the surface in the units of the spatial reference system." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 2 ;
+            sh:path sf:perimeter ],
+        [ sh:datatype xsd:boolean ;
+            sh:description "True if the geometry is empty (contains no points)." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 6 ;
+            sh:path sf:isEmpty ],
+        [ sh:datatype xsd:boolean ;
+            sh:description "True if the geometry has no anomalous geometric points such as self-intersection or self-tangency." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 7 ;
+            sh:path sf:isSimple ],
+        [ sh:datatype xsd:integer ;
+            sh:defaultValue 4326 ;
+            sh:description "Spatial Reference System Identifier (SRID). Defaults to 4326 (WGS84)." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 8 ;
+            sh:path sf:SRID ],
+        [ sh:datatype xsd:integer ;
+            sh:description "Number of coordinate axes (2 for XY, 3 for XYZ or XYM, 4 for XYZM)." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 4 ;
+            sh:path sf:coordinateDimension ] ;
+    sh:targetClass sf:Polygon .
+
+sf:Surface a sh:NodeShape ;
+    rdfs:comment "Abstract two-dimensional geometry. Its area and perimeter are computed in the units of the associated spatial reference system. (OGC 06-103r4, §6.1.9)" ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type sf:numInteriorRing ) ;
+    sh:property [ sh:datatype xsd:float ;
+            sh:description "Area of the surface in the squared units of the spatial reference system." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 0 ;
+            sh:path sf:area ],
+        [ sh:datatype xsd:integer ;
+            sh:description "Number of coordinate axes (2 for XY, 3 for XYZ or XYM, 4 for XYZM)." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 3 ;
+            sh:path sf:coordinateDimension ],
+        [ sh:datatype xsd:boolean ;
+            sh:description "True if the geometry has no anomalous geometric points such as self-intersection or self-tangency." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 6 ;
+            sh:path sf:isSimple ],
+        [ sh:datatype geo:wktLiteral ;
+            sh:description "Serialisation of this geometry as a WKT literal." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 8 ;
+            sh:path geo:asWKT ],
+        [ sh:datatype xsd:boolean ;
+            sh:description "True if the geometry is empty (contains no points)." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 5 ;
+            sh:path sf:isEmpty ],
+        [ sh:datatype xsd:integer ;
+            sh:defaultValue 2 ;
+            sh:description "The inherent dimension of the geometry: 0 for Point/MultiPoint, 1 for Curve/MultiCurve, 2 for Surface/MultiSurface, -1 for empty geometry." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 2 ;
+            sh:path sf:dimension ],
+        [ sh:datatype xsd:integer ;
+            sh:description "Number of spatial (non-measure) coordinate axes (2 or 3)." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 4 ;
+            sh:path sf:spatialDimension ],
+        [ sh:datatype xsd:float ;
+            sh:description "Perimeter of the surface in the units of the spatial reference system." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 1 ;
+            sh:path sf:perimeter ],
+        [ sh:datatype xsd:integer ;
+            sh:defaultValue 4326 ;
+            sh:description "Spatial Reference System Identifier (SRID). Defaults to 4326 (WGS84)." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 7 ;
+            sh:path sf:SRID ] ;
+    sh:targetClass sf:Surface .
+
+gd:Profile a sh:NodeShape ;
+    rdfs:comment "A MeasurementCollection ordered by depth or elevation at a fixed horizontal location (e.g. a CTD cast, soil core, or borehole log). Individual Measurement objects carry their own depth or elevation value. Maps to sosa:ObservationCollection." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:description "Human-readable name for this profile." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 7 ;
+            sh:path schema1:name ],
+        [ sh:datatype geo:wktLiteral ;
+            sh:description "Path of a moving platform or transect line encoded as a WKT LineString (e.g. \"LINESTRING(lon1 lat1, lon2 lat2, ...)\"). Required for Transect; optional for TimeSeries on a moving platform." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 4 ;
+            sh:path geo:asWKT ],
+        [ sh:datatype xsd:string ;
+            sh:description "Observing platform or station type (e.g. \"weather station\", \"moored buoy\", \"flux tower\", \"research vessel\", \"satellite\")." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 6 ;
+            sh:path gd:platform ],
+        [ sh:description "The property that was measured or observed, as a CURIE or URI from a source vocabulary (CF Conventions, SWEET, ENVO, etc.). e.g. \"https://vocab.nerc.ac.uk/standard_name/air_temperature/\" or \"sweet:propTemperature/Temperature\"." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:order 1 ;
+            sh:path sosa:observedProperty ],
+        [ sh:datatype xsd:string ;
+            sh:description "Free-text description of this entity." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 8 ;
+            sh:path schema1:description ],
+        [ sh:class geo:Feature ;
+            sh:description "Fixed horizontal position of the profile." ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:order 3 ;
+            sh:path gd:geolocation ],
+        [ sh:description "The medium or material in which a measurement was made or from which a specimen was collected (feature of interest at the medium level)." ;
+            sh:in [ ] ;
+            sh:maxCount 1 ;
+            sh:order 2 ;
+            sh:path gd:matrix ],
+        [ sh:class sosa:Observation ;
+            sh:description "Measurement objects belonging to this collection." ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:order 0 ;
+            sh:path gd:measurements ],
+        [ sh:class TIME:ProperInterval ;
+            sh:description "Time interval associated with this entity." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:order 5 ;
+            sh:path sosa:phenomenonTime ],
+        [ sh:description "URI of the license governing use of this entity." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:order 9 ;
+            sh:path schema1:license ] ;
+    sh:targetClass gd:Profile .
+
+gd:TimeSeries a sh:NodeShape ;
+    rdfs:comment "A MeasurementCollection ordered by time. Measurements share a common measurement type and matrix at a fixed or moving location. Maps to sosa:ObservationCollection." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property [ sh:class geo:Feature ;
+            sh:description "Spatial location associated with this entity." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:order 4 ;
+            sh:path gd:geolocation ],
+        [ sh:datatype xsd:string ;
+            sh:description "Free-text description of this entity." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 9 ;
+            sh:path schema1:description ],
+        [ sh:description "URI of the license governing use of this entity." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:order 10 ;
+            sh:path schema1:license ],
+        [ sh:class TIME:ProperInterval ;
+            sh:description "Overall time span of the series." ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:order 6 ;
+            sh:path sosa:phenomenonTime ],
+        [ sh:datatype xsd:string ;
+            sh:description "Observing platform or station type (e.g. \"weather station\", \"moored buoy\", \"flux tower\", \"research vessel\", \"satellite\")." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 7 ;
+            sh:path gd:platform ],
+        [ sh:datatype geo:wktLiteral ;
+            sh:description "Path of a moving platform or transect line encoded as a WKT LineString (e.g. \"LINESTRING(lon1 lat1, lon2 lat2, ...)\"). Required for Transect; optional for TimeSeries on a moving platform." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 5 ;
+            sh:path geo:asWKT ],
+        [ sh:datatype xsd:string ;
+            sh:description "Nominal sampling interval as an ISO 8601 duration (e.g. \"PT1H\" = hourly, \"P1D\" = daily, \"P1M\" = monthly)." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 0 ;
+            sh:path gd:temporal_resolution ],
+        [ sh:datatype xsd:string ;
+            sh:description "Human-readable name for this time series." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 8 ;
+            sh:path schema1:name ],
+        [ sh:description "The medium or material in which a measurement was made or from which a specimen was collected (feature of interest at the medium level)." ;
+            sh:in [ ] ;
+            sh:maxCount 1 ;
+            sh:order 3 ;
+            sh:path gd:matrix ],
+        [ sh:class sosa:Observation ;
+            sh:description "Measurement objects belonging to this collection." ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:order 1 ;
+            sh:path gd:measurements ],
+        [ sh:description "The property that was measured or observed, as a CURIE or URI from a source vocabulary (CF Conventions, SWEET, ENVO, etc.). e.g. \"https://vocab.nerc.ac.uk/standard_name/air_temperature/\" or \"sweet:propTemperature/Temperature\"." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:order 2 ;
+            sh:path sosa:observedProperty ] ;
+    sh:targetClass gd:TimeSeries .
+
+gd:Transect a sh:NodeShape ;
+    rdfs:comment "A MeasurementCollection ordered by position along a spatial line (e.g. a ship-track survey, vehicle transect, or vegetation transect). Individual Measurement objects carry their own geolocation. Maps to sosa:ObservationCollection." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property [ sh:description "The property that was measured or observed, as a CURIE or URI from a source vocabulary (CF Conventions, SWEET, ENVO, etc.). e.g. \"https://vocab.nerc.ac.uk/standard_name/air_temperature/\" or \"sweet:propTemperature/Temperature\"." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:order 1 ;
+            sh:path sosa:observedProperty ],
+        [ sh:datatype xsd:string ;
+            sh:description "Human-readable name for this transect." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 7 ;
+            sh:path schema1:name ],
+        [ sh:class geo:Feature ;
+            sh:description "Spatial location associated with this entity." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:order 3 ;
+            sh:path gd:geolocation ],
+        [ sh:description "The medium or material in which a measurement was made or from which a specimen was collected (feature of interest at the medium level)." ;
+            sh:in [ ] ;
+            sh:maxCount 1 ;
+            sh:order 2 ;
+            sh:path gd:matrix ],
+        [ sh:description "URI of the license governing use of this entity." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:order 9 ;
+            sh:path schema1:license ],
+        [ sh:datatype xsd:string ;
+            sh:description "Observing platform or station type (e.g. \"weather station\", \"moored buoy\", \"flux tower\", \"research vessel\", \"satellite\")." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 6 ;
+            sh:path gd:platform ],
+        [ sh:datatype xsd:string ;
+            sh:description "Free-text description of this entity." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 8 ;
+            sh:path schema1:description ],
+        [ sh:datatype geo:wktLiteral ;
+            sh:description "The spatial path of the transect as a WKT LineString." ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 4 ;
+            sh:path geo:asWKT ],
+        [ sh:class TIME:ProperInterval ;
+            sh:description "Time interval associated with this entity." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:order 5 ;
+            sh:path sosa:phenomenonTime ],
+        [ sh:class sosa:Observation ;
+            sh:description "Measurement objects belonging to this collection." ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:order 0 ;
+            sh:path gd:measurements ] ;
+    sh:targetClass gd:Transect .
+
+<https://w3id.org/linkml/linkml-microschema-profile/CodedValue> a sh:NodeShape ;
+    rdfs:comment "A value from a controlled vocabulary" ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property [ sh:description "The code system URI" ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:order 2 ;
+            sh:path <https://w3id.org/linkml/linkml-microschema-profile/code_system> ],
+        [ sh:datatype xsd:string ;
+            sh:description "Human-readable label for the code" ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 1 ;
+            sh:path <https://w3id.org/linkml/linkml-microschema-profile/code_label> ],
+        [ sh:description "The code value as a CURIE" ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:order 0 ;
+            sh:path <https://w3id.org/linkml/linkml-microschema-profile/code> ] ;
+    sh:targetClass <https://w3id.org/linkml/linkml-microschema-profile/CodedValue> .
+
+<https://w3id.org/linkml/linkml-microschema-profile/MicroschemaDefinition> a sh:NodeShape ;
+    rdfs:comment "A metaclass for classes that conform to the Microschema profile. Classes that instantiate this are designed for inline composition." ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:description "Entity being measured, observed, or interviewed - person, animal, specimen, or environmental material" ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 2 ;
+            sh:path <https://w3id.org/linkml/linkml-microschema-profile/subject> ],
+        [ sh:datatype xsd:string ;
+            sh:description "Version of microschema profile this conforms to" ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 0 ;
+            sh:path <https://w3id.org/linkml/linkml-microschema-profile/profile_version> ],
+        [ sh:datatype xsd:string ;
+            sh:description "Question being asked, measurement being taken, quality being observed" ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 3 ;
+            sh:path <https://w3id.org/linkml/linkml-microschema-profile/observation_type> ],
+        [ sh:datatype xsd:string ;
+            sh:description "Temporal metadata specifying when an observation was made. This can be relative or absolute - datetime, age of person, season, or geologic era" ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 5 ;
+            sh:path <https://w3id.org/linkml/linkml-microschema-profile/temporality> ],
+        [ sh:datatype xsd:string ;
+            sh:description "Spatial metadata specifying where the observation was made - geolocation, place name, site id, environment, or biome" ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 4 ;
+            sh:path <https://w3id.org/linkml/linkml-microschema-profile/location> ],
+        [ sh:datatype xsd:string ;
+            sh:description "Domains where this microschema is applicable" ;
+            sh:nodeKind sh:Literal ;
+            sh:order 1 ;
+            sh:path <https://w3id.org/linkml/linkml-microschema-profile/domain_of_use> ],
+        [ sh:datatype xsd:string ;
+            sh:description "Information about how an observation was made - method, instrument, reagent kit, statistical modifier" ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 6 ;
+            sh:path <https://w3id.org/linkml/linkml-microschema-profile/methodology> ],
+        [ sh:class <https://w3id.org/linkml/linkml-microschema-profile/ValueMicroschemaDefinition> ;
+            sh:description "The outcome of the observation type - answer, value, result, determination" ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:order 7 ;
+            sh:path <https://w3id.org/linkml/linkml-microschema-profile/observation_result> ] ;
+    sh:targetClass <https://w3id.org/linkml/linkml-microschema-profile/MicroschemaDefinition> .
+
+<https://w3id.org/linkml/linkml-microschema-profile/TimeInterval> a sh:NodeShape ;
+    rdfs:comment "A period between two timepoints" ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property [ sh:class <https://w3id.org/linkml/linkml-microschema-profile/Quantity> ;
+            sh:description "Duration as alternative to start/end" ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:order 2 ;
+            sh:path <https://w3id.org/linkml/linkml-microschema-profile/duration> ],
+        [ sh:class <https://w3id.org/linkml/linkml-microschema-profile/Timepoint> ;
+            sh:description "Start of the interval" ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:order 0 ;
+            sh:path <https://w3id.org/linkml/linkml-microschema-profile/interval_start> ],
+        [ sh:class <https://w3id.org/linkml/linkml-microschema-profile/Timepoint> ;
+            sh:description "End of the interval" ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:order 1 ;
+            sh:path <https://w3id.org/linkml/linkml-microschema-profile/interval_end> ] ;
+    sh:targetClass <https://w3id.org/linkml/linkml-microschema-profile/TimeInterval> .
+
+sf:Geometry a sh:NodeShape ;
+    rdfs:comment "Abstract root of the OGC Simple Features geometry type hierarchy (OGC 06-103r4, §6.1.2). Every geometry has a spatial reference system (SRID) and intrinsic dimension properties. Subclasses specialise by topological dimension and structure." ;
+    sh:closed false ;
+    sh:ignoredProperties ( sf:perimeter sf:numInteriorRing sf:y sf:z rdf:type sf:numPoints sf:length sf:numGeometries sf:isRing sf:isClosed sf:m sf:x sf:area ) ;
+    sh:property [ sh:datatype xsd:boolean ;
+            sh:description "True if the geometry is empty (contains no points)." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 3 ;
+            sh:path sf:isEmpty ],
+        [ sh:datatype xsd:integer ;
+            sh:defaultValue 4326 ;
+            sh:description "Spatial Reference System Identifier (SRID). Defaults to 4326 (WGS84)." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 5 ;
+            sh:path sf:SRID ],
+        [ sh:datatype xsd:integer ;
+            sh:description "Number of spatial (non-measure) coordinate axes (2 or 3)." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 2 ;
+            sh:path sf:spatialDimension ],
+        [ sh:datatype xsd:integer ;
+            sh:description "The inherent dimension of the geometry: 0 for Point/MultiPoint, 1 for Curve/MultiCurve, 2 for Surface/MultiSurface, -1 for empty geometry." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 0 ;
+            sh:path sf:dimension ],
+        [ sh:datatype xsd:boolean ;
+            sh:description "True if the geometry has no anomalous geometric points such as self-intersection or self-tangency." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 4 ;
+            sh:path sf:isSimple ],
+        [ sh:datatype xsd:integer ;
+            sh:description "Number of coordinate axes (2 for XY, 3 for XYZ or XYM, 4 for XYZM)." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 1 ;
+            sh:path sf:coordinateDimension ],
+        [ sh:datatype geo:wktLiteral ;
+            sh:description "Serialisation of this geometry as a WKT literal." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 6 ;
+            sh:path geo:asWKT ] ;
+    sh:targetClass sf:Geometry .
+
+<https://w3id.org/linkml/linkml-microschema-profile/ValueMicroschemaDefinition> a sh:NodeShape ;
+    rdfs:comment "A microschema representing a typed value with optional unit/system. Examples: Quantity, Timepoint, CodedValue, Range. This is the range for observation result" ;
+    sh:closed false ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass <https://w3id.org/linkml/linkml-microschema-profile/ValueMicroschemaDefinition> .
+
+sosa:ObservationCollection a sh:NodeShape ;
+    rdfs:comment "An ordered collection of Measurement objects sharing a common measurement type and matrix. The ordering axis (time, depth, or position along a line) is determined by the subclass. Maps to sosa:ObservationCollection." ;
+    sh:closed true ;
+    sh:ignoredProperties ( gd:temporal_resolution rdf:type ) ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:description "Human-readable name or label for this entity." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 7 ;
+            sh:path schema1:name ],
+        [ sh:description "The property that was measured or observed, as a CURIE or URI from a source vocabulary (CF Conventions, SWEET, ENVO, etc.). e.g. \"https://vocab.nerc.ac.uk/standard_name/air_temperature/\" or \"sweet:propTemperature/Temperature\"." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:order 1 ;
+            sh:path sosa:observedProperty ],
+        [ sh:description "URI of the license governing use of this entity." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:order 9 ;
+            sh:path schema1:license ],
+        [ sh:datatype geo:wktLiteral ;
+            sh:description "Path of a moving platform or transect line encoded as a WKT LineString (e.g. \"LINESTRING(lon1 lat1, lon2 lat2, ...)\"). Required for Transect; optional for TimeSeries on a moving platform." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 4 ;
+            sh:path geo:asWKT ],
+        [ sh:datatype xsd:string ;
+            sh:description "Free-text description of this entity." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 8 ;
+            sh:path schema1:description ],
+        [ sh:class TIME:ProperInterval ;
+            sh:description "Time interval associated with this entity." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:order 5 ;
+            sh:path sosa:phenomenonTime ],
+        [ sh:class sosa:Observation ;
+            sh:description "Measurement objects belonging to this collection." ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:order 0 ;
+            sh:path gd:measurements ],
+        [ sh:description "The medium or material in which a measurement was made or from which a specimen was collected (feature of interest at the medium level)." ;
+            sh:in [ ] ;
+            sh:maxCount 1 ;
+            sh:order 2 ;
+            sh:path gd:matrix ],
+        [ sh:datatype xsd:string ;
+            sh:description "Observing platform or station type (e.g. \"weather station\", \"moored buoy\", \"flux tower\", \"research vessel\", \"satellite\")." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 6 ;
+            sh:path gd:platform ],
+        [ sh:class geo:Feature ;
+            sh:description "Spatial location associated with this entity." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:order 3 ;
+            sh:path gd:geolocation ] ;
+    sh:targetClass sosa:ObservationCollection .
+
+<https://w3id.org/linkml/linkml-microschema-profile/Timepoint> a sh:NodeShape ;
+    rdfs:comment "A point in time, potentially relative" ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property [ sh:datatype xsd:dateTime ;
+            sh:description "Absolute timestamp" ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 0 ;
+            sh:path <https://w3id.org/linkml/linkml-microschema-profile/datetime> ],
+        [ sh:class <https://w3id.org/linkml/linkml-microschema-profile/Quantity> ;
+            sh:description "Age of the subject at this timepoint (e.g., age when the event occurred)" ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:order 3 ;
+            sh:path <https://w3id.org/linkml/linkml-microschema-profile/subject_age> ],
+        [ sh:description "Event this is relative to" ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:order 1 ;
+            sh:path <https://w3id.org/linkml/linkml-microschema-profile/relative_to_event> ],
+        [ sh:class <https://w3id.org/linkml/linkml-microschema-profile/Quantity> ;
+            sh:description "Offset from event (e.g., \"+3 days\")" ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:order 2 ;
+            sh:path <https://w3id.org/linkml/linkml-microschema-profile/offset> ] ;
+    sh:targetClass <https://w3id.org/linkml/linkml-microschema-profile/Timepoint> .
+
+sosa:Sample a sh:NodeShape ;
+    rdfs:comment "A discrete physical or digital object collected from the environment and subsequently measured or analysed. First-class entity: it persists across time and may be the subject of many Measurements. Maps to sosa:Sample and iSamples PhysicalSample." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:description "Free-text description of this entity." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 11 ;
+            sh:path schema1:description ],
+        [ sh:description "International Geo Sample Number (IGSN) for this specimen as a resolvable URI (e.g. https://igsn.org/AU1234567). Optional but strongly recommended for specimens registered with SESAR or another IGSN-minting registry." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:order 1 ;
+            sh:path schema1:identifier ],
+        [ sh:class geo:Feature ;
+            sh:description "Location where the specimen was collected." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:order 5 ;
+            sh:path gd:collection_location ],
+        [ sh:datatype xsd:float ;
+            sh:description "Mass of the specimen in grams." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 13 ;
+            sh:path gd:mass ],
+        [ sh:description "URI of the license governing use of this entity." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:order 15 ;
+            sh:path schema1:license ],
+        [ sh:datatype xsd:string ;
+            sh:description "Person or organisation responsible for collection." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 7 ;
+            sh:path schema1:contributor ],
+        [ sh:datatype xsd:string ;
+            sh:description "Institution or archive currently holding the specimen." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 9 ;
+            sh:path gd:repository ],
+        [ sh:datatype xsd:string ;
+            sh:description "How the specimen was prepared for analysis." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 12 ;
+            sh:path gd:preparation_method ],
+        [ sh:datatype xsd:string ;
+            sh:description "Current physical storage location within the repository (e.g. \"IODP Bremen Core Repository, Cabinet 7, Tray 3\")." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 10 ;
+            sh:path gd:curation_location ],
+        [ sh:datatype xsd:dateTime ;
+            sh:description "Date and time of collection (ISO 8601)." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 6 ;
+            sh:path sosa:resultTime ],
+        [ sh:datatype xsd:string ;
+            sh:description "Human-readable name or field number (e.g. \"Core 3A, Section 2\")." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 3 ;
+            sh:path schema1:name ],
+        [ sh:datatype xsd:string ;
+            sh:description "Statement of access conditions." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 14 ;
+            sh:path schema1:conditionsOfAccess ],
+        [ sh:datatype xsd:string ;
+            sh:description "Identifier for the specimen. May be a local field number, lab ID, catalog number, or any string that is unique within the dataset. Where a persistent URI exists, prefer that; use the igsn slot for IGSN linkage." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 0 ;
+            sh:path schema1:identifier ],
+        [ sh:class sosa:Sample ;
+            sh:description "Parent specimen from which this one was derived (e.g. a subsample, aliquot, or thin section)." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:order 8 ;
+            sh:path sosa:isSampleOf ],
+        [ sh:description "The kind of physical specimen." ;
+            sh:in ( msot:nonbiologicsolidobject msot:nonbiologicsolidobject msot:nonbiologicsolidobject msot:nonbiologicsolidobject msot:nonbiologicsolidobject msot:fluidincontainer msot:organismpart msot:nonbiologicsolidobject msot:fluidincontainer msot:fluidincontainer msot:solidmaterialsample msot:biologicalmaterialsample msot:biologicalmaterialsample msot:nonbiologicsolidobject msot:anyaggregation msot:materialsample ) ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:order 2 ;
+            sh:path gd:specimen_type ],
+        [ sh:datatype xsd:string ;
+            sh:description "Bulk material of the specimen using iSamples Material vocabulary terms (e.g. \"RockOrSediment\", \"NaturalSolidMaterial\", \"Fluid\", \"BiogenicNonOrganicMaterial\")." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 4 ;
+            sh:path isam:material ] ;
+    sh:targetClass sosa:Sample .
+
+<https://w3id.org/linkml/linkml-microschema-profile/Quantity> a sh:NodeShape ;
+    rdfs:comment "A numerical value with unit" ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property [ sh:description "Comparison operator (less than, greater than, etc.) or exact if null" ;
+            sh:in ( "lt" "le" "ge" "gt" ) ;
+            sh:maxCount 1 ;
+            sh:order 2 ;
+            sh:path <https://w3id.org/linkml/linkml-microschema-profile/comparator> ],
+        [ sh:datatype xsd:decimal ;
+            sh:description "The numeric value" ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 0 ;
+            sh:path <https://w3id.org/linkml/linkml-microschema-profile/quantity_value> ],
+        [ sh:description "Unit (UCUM, UO, QUDT, etc.)" ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:order 1 ;
+            sh:path schema1:unitCode ] ;
+    sh:targetClass <https://w3id.org/linkml/linkml-microschema-profile/Quantity> .
+
+geo:Feature a sh:NodeShape ;
+    rdfs:comment "A spatial location expressed as a point, geometry, or named feature. At least one of (latitude + longitude), geometry, or place_uri MUST be provided." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property [ sh:description "URI of a named place (e.g. a GeoNames, Wikidata, or GeoLink feature) that identifies the location." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:order 4 ;
+            sh:path gd:place_uri ],
+        [ sh:datatype xsd:string ;
+            sh:defaultValue "WGS84"^^xsd:string ;
+            sh:description "Coordinate reference system identifier. Defaults to WGS84 (EPSG:4326) when absent." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 5 ;
+            sh:path gd:coordinate_system ],
+        [ sh:datatype xsd:double ;
+            sh:description "WGS84 decimal latitude (−90 to +90)." ;
+            sh:maxCount 1 ;
+            sh:maxInclusive 90 ;
+            sh:minInclusive -90 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 0 ;
+            sh:path gd:latitude ],
+        [ sh:datatype xsd:float ;
+            sh:description "Altitude above the WGS84 ellipsoid, in metres." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 2 ;
+            sh:path gd:altitude ],
+        [ sh:datatype xsd:double ;
+            sh:description "WGS84 decimal longitude (−180 to +180)." ;
+            sh:maxCount 1 ;
+            sh:maxInclusive 180 ;
+            sh:minInclusive -180 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 1 ;
+            sh:path gd:longitude ],
+        [ sh:class sf:Geometry ;
+            sh:description "Typed OGC Simple Features geometry for this location (geo:hasGeometry). Follows the GeoSPARQL pattern geo:Feature → geo:hasGeometry → geo:Geometry. Use this when geometry-type semantics matter (e.g. Point vs Polygon vs LineString); the WKT serialisation is then carried by Geometry.geom_wkt rather than Geolocation.wkt_geometry." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:order 3 ;
+            sh:path geo:hasGeometry ] ;
+    sh:targetClass geo:Feature .
+
+TIME:ProperInterval a sh:NodeShape ;
+    rdfs:comment "A closed time interval defined by a start and end instant." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property [ sh:datatype xsd:dateTime ;
+            sh:description "Start of the interval (ISO 8601 datetime)." ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 0 ;
+            sh:path TIME:hasBeginning ],
+        [ sh:datatype xsd:dateTime ;
+            sh:description "End of the interval (ISO 8601 datetime)." ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 1 ;
+            sh:path TIME:hasEnd ] ;
+    sh:targetClass TIME:ProperInterval .
+
+sosa:Observation a sh:NodeShape ;
+    rdfs:comment "A single derived value produced by applying a statistical function to a set of Measurement or TimeSeries inputs (e.g. monthly mean temperature, annual maximum flood depth, site-level median pH). Maps to sosa:Observation with a sosa:Procedure describing the aggregation; provenance tracked via prov:wasDerivedFrom.",
+        "A single observed value of a property at a location and time. The fundamental atomic unit of the schema. Maps to sosa:Observation." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ),
+        ( rdf:type ) ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:description "Person or organisation who made the measurement." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 13 ;
+            sh:path prov:wasAssociatedWith ],
+        [ sh:datatype xsd:float ;
+            sh:description "Depth below surface in metres (positive downward)." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 11 ;
+            sh:path gd:depth ],
+        [ sh:datatype xsd:integer ;
+            sh:description "Number of non-missing input values included in the aggregation." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 10 ;
+            sh:path gd:sample_count ],
+        [ sh:datatype xsd:string ;
+            sh:description "Statement of access conditions." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 18 ;
+            sh:path schema1:conditionsOfAccess ],
+        [ sh:description "QA/QC status of the value." ;
+            sh:in ( "good" "suspect" "bad" "missing" "estimated" ) ;
+            sh:maxCount 1 ;
+            sh:order 3 ;
+            sh:path gd:quality_flag ],
+        [ sh:class sosa:Sample ;
+            sh:description "Physical specimen associated with the observation, if the measurement was made on a collected object rather than in situ." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:order 2 ;
+            sh:path gd:specimen ],
+        [ sh:datatype xsd:string ;
+            sh:description "Sensor, instrument, or analytical method used." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 9 ;
+            sh:path sosa:madeBySensor ],
+        [ sh:description "The property that was measured or observed, as a CURIE or URI from a source vocabulary (CF Conventions, SWEET, ENVO, etc.). e.g. \"https://vocab.nerc.ac.uk/standard_name/air_temperature/\" or \"sweet:propTemperature/Temperature\"." ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:order 4 ;
+            sh:path sosa:observedProperty ],
+        [ sh:description "Unit of the measured value as a QUDT unit URI or CURIE (e.g. \"unit:DEG_C\", \"unit:K\", \"unit:M-PER-SEC\", \"unit:PH\"). Use the unit: prefix (http://qudt.org/vocab/unit/)." ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:order 6 ;
+            sh:path qudt:hasUnit ],
+        [ sh:class geo:Feature ;
+            sh:description "Spatial location associated with this entity." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:order 1 ;
+            sh:path gd:geolocation ],
+        [ sh:datatype geo:wktLiteral ;
+            sh:description "Spatial footprint encoded as WKT (bounding box, polygon, etc.)." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 12 ;
+            sh:path gd:spatialExtent ],
+        [ sh:datatype xsd:float ;
+            sh:description "The resulting aggregate value." ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 5 ;
+            sh:path sosa:hasSimpleResult ],
+        [ sh:class sosa:Observation ;
+            sh:description "Measurement objects that were aggregated to produce this value." ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:order 8 ;
+            sh:path prov:wasDerivedFrom ],
+        [ sh:description "QA/QC status of the value." ;
+            sh:in ( "good" "suspect" "bad" "missing" "estimated" ) ;
+            sh:maxCount 1 ;
+            sh:order 3 ;
+            sh:path gd:quality_flag ],
+        [ sh:class TIME:ProperInterval ;
+            sh:description "Time interval associated with this entity." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:order 11 ;
+            sh:path sosa:phenomenonTime ],
+        [ sh:datatype xsd:string ;
+            sh:description "Laboratory or facility where analysis was performed." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 14 ;
+            sh:path gd:laboratory ],
+        [ sh:datatype xsd:string ;
+            sh:description "Project or programme under which the measurement was made." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 15 ;
+            sh:path gd:project ],
+        [ sh:description "The medium or material in which a measurement was made or from which a specimen was collected (feature of interest at the medium level)." ;
+            sh:in [ ] ;
+            sh:maxCount 1 ;
+            sh:order 0 ;
+            sh:path gd:matrix ],
+        [ sh:description "The statistical function applied to the input measurements." ;
+            sh:in ( "mean" "max" "min" "median" "std_dev" "sum" "count" "range" "percentile_25" "percentile_75" "percentile_95" ) ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:order 4 ;
+            sh:path sosa:usedProcedure ],
+        [ sh:description "The property being summarised." ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:order 7 ;
+            sh:path sosa:observedProperty ],
+        [ sh:description "URI of the license governing use of this entity." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:order 17 ;
+            sh:path schema1:license ],
+        [ sh:description "Unit of the measured value as a QUDT unit URI or CURIE (e.g. \"unit:DEG_C\", \"unit:K\", \"unit:M-PER-SEC\", \"unit:PH\"). Use the unit: prefix (http://qudt.org/vocab/unit/)." ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:order 6 ;
+            sh:path qudt:hasUnit ],
+        [ sh:class TIME:ProperInterval ;
+            sh:description "Time interval associated with this entity." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:order 8 ;
+            sh:path sosa:phenomenonTime ],
+        [ sh:description "The medium or material in which a measurement was made or from which a specimen was collected (feature of interest at the medium level)." ;
+            sh:in [ ] ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:order 0 ;
+            sh:path gd:matrix ],
+        [ sh:datatype xsd:float ;
+            sh:description "Measurement uncertainty expressed in the same unit as value (e.g. one standard deviation or half-width of a 95 % CI)." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 10 ;
+            sh:path gd:uncertainty ],
+        [ sh:class geo:Feature ;
+            sh:description "Spatial location associated with this entity." ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:order 1 ;
+            sh:path gd:geolocation ],
+        [ sh:datatype xsd:float ;
+            sh:description "Elevation above reference datum in metres." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 12 ;
+            sh:path gd:elevation ],
+        [ sh:datatype xsd:string ;
+            sh:description "The measured result. Stored as a string to accommodate both numeric and categorical values. Numeric values MUST be parseable as a float." ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 5 ;
+            sh:path sosa:hasSimpleResult ],
+        [ sh:class sosa:Sample ;
+            sh:description "Physical specimen associated with the observation, if the measurement was made on a collected object rather than in situ." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:order 2 ;
+            sh:path gd:specimen ],
+        [ sh:datatype xsd:string ;
+            sh:description "Dataset or collection to which this measurement belongs." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 16 ;
+            sh:path gd:dataset ],
+        [ sh:datatype xsd:string ;
+            sh:description "How missing or null input values were handled prior to aggregation (e.g. \"excluded\", \"interpolated\", \"zero-filled\")." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 13 ;
+            sh:path gd:missing_value_treatment ],
+        [ sh:datatype xsd:dateTime ;
+            sh:description "Date and time at which the measurement was made (ISO 8601). Use temporal_extent instead when the observation spans an interval." ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 7 ;
+            sh:path sosa:resultTime ],
+        [ sh:class sosa:ObservationCollection ;
+            sh:description "MeasurementCollection objects (TimeSeries, Profile, Transect, etc.) used as input to this aggregation." ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:order 9 ;
+            sh:path prov:wasDerivedFrom ] ;
+    sh:targetClass sosa:Observation .
+
+

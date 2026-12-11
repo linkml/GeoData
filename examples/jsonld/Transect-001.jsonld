@@ -1,0 +1,576 @@
+{
+  "measurements": [
+    {
+      "matrix": "ENVO:00002006",
+      "geolocation": {
+        "latitude": 41.2,
+        "longitude": -70.5,
+        "coordinate_system": "WGS84"
+      },
+      "measurement_type": "http://vocab.nerc.ac.uk/standard_name/sea_surface_temperature/",
+      "value": "18.3",
+      "unit": "unit:DEG_C",
+      "result_time": "2023-08-10T06:00:00Z",
+      "quality_flag": "good",
+      "depth": 2.0
+    },
+    {
+      "matrix": "ENVO:00002006",
+      "geolocation": {
+        "latitude": 41.4,
+        "longitude": -70.3,
+        "coordinate_system": "WGS84"
+      },
+      "measurement_type": "http://vocab.nerc.ac.uk/standard_name/sea_surface_temperature/",
+      "value": "17.9",
+      "unit": "unit:DEG_C",
+      "result_time": "2023-08-10T10:00:00Z",
+      "quality_flag": "good",
+      "depth": 2.0
+    },
+    {
+      "matrix": "ENVO:00002006",
+      "geolocation": {
+        "latitude": 41.6,
+        "longitude": -70.1,
+        "coordinate_system": "WGS84"
+      },
+      "measurement_type": "http://vocab.nerc.ac.uk/standard_name/sea_surface_temperature/",
+      "value": "17.5",
+      "unit": "unit:DEG_C",
+      "result_time": "2023-08-10T14:00:00Z",
+      "quality_flag": "good",
+      "depth": 2.0
+    }
+  ],
+  "measurement_type": "http://vocab.nerc.ac.uk/standard_name/sea_surface_temperature/",
+  "matrix": "ENVO:00002006",
+  "trajectory": "LINESTRING(-70.5 41.2, -70.3 41.4, -70.1 41.6)",
+  "temporal_extent": {
+    "start_time": "2023-08-10T06:00:00Z",
+    "end_time": "2023-08-10T14:00:00Z"
+  },
+  "platform": "research vessel",
+  "label": "RV Atlantis Shelf Temperature Transect AT47-001",
+  "@type": "Transect",
+  "@context": {
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "BERVO": {
+      "@id": "http://purl.obolibrary.org/obo/BERVO_",
+      "@prefix": true
+    },
+    "ENVO": {
+      "@id": "http://purl.obolibrary.org/obo/ENVO_",
+      "@prefix": true
+    },
+    "PATO": {
+      "@id": "http://purl.obolibrary.org/obo/PATO_",
+      "@prefix": true
+    },
+    "TIME": "http://www.w3.org/2006/time#",
+    "gd": "https://w3id.org/linkml/geodata/",
+    "geo": "http://www.opengis.net/ont/geosparql#",
+    "geolink": "http://schema.geolink.org/1.0/base/main#",
+    "isam": "https://w3id.org/isample/",
+    "linkml": "https://w3id.org/linkml/",
+    "mat": "https://w3id.org/isample/vocabulary/material/",
+    "msot": "https://w3id.org/isample/vocabulary/materialsampleobjecttype/",
+    "nmdc": "https://w3id.org/nmdc/",
+    "ogc": "http://www.opengis.net/def/",
+    "prov": "http://www.w3.org/ns/prov#",
+    "qudt": "http://qudt.org/schema/qudt/",
+    "schema": "http://schema.org/",
+    "sf": "http://www.opengis.net/ont/sf#",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "sosa": "http://www.w3.org/ns/sosa/",
+    "ssn": "http://www.w3.org/ns/ssn/",
+    "sweet": "http://sweetontology.net/",
+    "unit": {
+      "@type": "xsd:anyURI",
+      "@id": "qudt:hasUnit"
+    },
+    "@vocab": "https://w3id.org/linkml/geodata/",
+    "access_rights": {
+      "@id": "schema:conditionsOfAccess"
+    },
+    "aggregate_observations": {
+      "@type": "@id",
+      "@id": "aggregate_observations"
+    },
+    "aggregation_method": {
+      "@context": {
+        "text": "skos:notation",
+        "description": "skos:prefLabel",
+        "meaning": "@id"
+      },
+      "@id": "sosa:usedProcedure"
+    },
+    "altitude": {
+      "@type": "xsd:float",
+      "@id": "altitude"
+    },
+    "area": {
+      "@type": "xsd:float",
+      "@id": "sf:area"
+    },
+    "code": {
+      "@type": "xsd:anyURI",
+      "@id": "linkml:linkml-microschema-profile/code"
+    },
+    "code_label": {
+      "@id": "linkml:linkml-microschema-profile/code_label"
+    },
+    "code_system": {
+      "@type": "xsd:anyURI",
+      "@id": "linkml:linkml-microschema-profile/code_system"
+    },
+    "collected_by": {
+      "@id": "schema:contributor"
+    },
+    "collection_location": {
+      "@type": "@id",
+      "@id": "collection_location"
+    },
+    "collection_time": {
+      "@type": "xsd:dateTime",
+      "@id": "sosa:resultTime"
+    },
+    "collections": {
+      "@type": "@id",
+      "@id": "collections"
+    },
+    "comparator": {
+      "@context": {
+        "text": "skos:notation",
+        "description": "skos:prefLabel",
+        "meaning": "@id"
+      },
+      "@id": "linkml:linkml-microschema-profile/comparator"
+    },
+    "coordinate_dimension": {
+      "@type": "xsd:integer",
+      "@id": "sf:coordinateDimension"
+    },
+    "coordinate_system": {
+      "@id": "coordinate_system"
+    },
+    "creator": {
+      "@id": "schema:creator"
+    },
+    "curation_location": {
+      "@id": "curation_location"
+    },
+    "curve_length": {
+      "@type": "xsd:float",
+      "@id": "sf:length"
+    },
+    "dataset": {
+      "@id": "dataset"
+    },
+    "dataset_id": "@id",
+    "datetime": {
+      "@type": "xsd:dateTime",
+      "@id": "linkml:linkml-microschema-profile/datetime"
+    },
+    "depth": {
+      "@type": "xsd:float",
+      "@id": "depth"
+    },
+    "description": {
+      "@id": "schema:description"
+    },
+    "dimension": {
+      "@type": "xsd:integer",
+      "@id": "sf:dimension"
+    },
+    "doi": {
+      "@type": "xsd:anyURI",
+      "@id": "doi"
+    },
+    "domain_of_use": {
+      "@id": "linkml:linkml-microschema-profile/domain_of_use"
+    },
+    "duration": {
+      "@type": "@id",
+      "@id": "linkml:linkml-microschema-profile/duration"
+    },
+    "elevation": {
+      "@type": "xsd:float",
+      "@id": "elevation"
+    },
+    "end_time": {
+      "@type": "xsd:dateTime",
+      "@id": "TIME:hasEnd"
+    },
+    "geolocation": {
+      "@type": "@id",
+      "@id": "geolocation"
+    },
+    "geom_wkt": {
+      "@type": "geo:wktLiteral",
+      "@id": "geo:asWKT"
+    },
+    "geometry": {
+      "@type": "@id",
+      "@id": "geo:hasGeometry"
+    },
+    "igsn": {
+      "@type": "xsd:anyURI",
+      "@id": "schema:identifier"
+    },
+    "input_collections": {
+      "@type": "@id",
+      "@id": "prov:wasDerivedFrom"
+    },
+    "input_measurements": {
+      "@type": "@id",
+      "@id": "prov:wasDerivedFrom"
+    },
+    "instrument": {
+      "@id": "sosa:madeBySensor"
+    },
+    "interval_end": {
+      "@type": "@id",
+      "@id": "linkml:linkml-microschema-profile/interval_end"
+    },
+    "interval_start": {
+      "@type": "@id",
+      "@id": "linkml:linkml-microschema-profile/interval_start"
+    },
+    "is_closed": {
+      "@type": "xsd:boolean",
+      "@id": "sf:isClosed"
+    },
+    "is_empty": {
+      "@type": "xsd:boolean",
+      "@id": "sf:isEmpty"
+    },
+    "is_ring": {
+      "@type": "xsd:boolean",
+      "@id": "sf:isRing"
+    },
+    "is_simple": {
+      "@type": "xsd:boolean",
+      "@id": "sf:isSimple"
+    },
+    "keywords": {
+      "@id": "schema:keywords"
+    },
+    "label": {
+      "@id": "schema:name"
+    },
+    "laboratory": {
+      "@id": "laboratory"
+    },
+    "latitude": {
+      "@type": "xsd:double",
+      "@id": "latitude"
+    },
+    "license": {
+      "@type": "xsd:anyURI",
+      "@id": "schema:license"
+    },
+    "location": {
+      "@id": "linkml:linkml-microschema-profile/location"
+    },
+    "longitude": {
+      "@type": "xsd:double",
+      "@id": "longitude"
+    },
+    "m": {
+      "@type": "xsd:float",
+      "@id": "sf:m"
+    },
+    "mass": {
+      "@type": "xsd:float",
+      "@id": "mass"
+    },
+    "material": {
+      "@id": "isam:material"
+    },
+    "matrix": {
+      "@context": {
+        "text": "skos:notation",
+        "description": "skos:prefLabel",
+        "meaning": "@id"
+      },
+      "@id": "matrix"
+    },
+    "measurement_type": {
+      "@type": "xsd:anyURI",
+      "@id": "sosa:observedProperty"
+    },
+    "measurements": {
+      "@type": "@id",
+      "@id": "measurements"
+    },
+    "methodology": {
+      "@id": "linkml:linkml-microschema-profile/methodology"
+    },
+    "missing_value_treatment": {
+      "@id": "missing_value_treatment"
+    },
+    "num_geometries": {
+      "@type": "xsd:integer",
+      "@id": "sf:numGeometries"
+    },
+    "num_interior_rings": {
+      "@type": "xsd:integer",
+      "@id": "sf:numInteriorRing"
+    },
+    "num_points": {
+      "@type": "xsd:integer",
+      "@id": "sf:numPoints"
+    },
+    "observation_result": {
+      "@type": "@id",
+      "@id": "linkml:linkml-microschema-profile/observation_result"
+    },
+    "observation_type": {
+      "@id": "linkml:linkml-microschema-profile/observation_type"
+    },
+    "observer": {
+      "@id": "prov:wasAssociatedWith"
+    },
+    "offset": {
+      "@type": "@id",
+      "@id": "linkml:linkml-microschema-profile/offset"
+    },
+    "parent_specimen": {
+      "@type": "@id",
+      "@id": "sosa:isSampleOf"
+    },
+    "perimeter": {
+      "@type": "xsd:float",
+      "@id": "sf:perimeter"
+    },
+    "place_uri": {
+      "@type": "xsd:anyURI",
+      "@id": "place_uri"
+    },
+    "platform": {
+      "@id": "platform"
+    },
+    "preparation_method": {
+      "@id": "preparation_method"
+    },
+    "profile_version": {
+      "@id": "linkml:linkml-microschema-profile/profile_version"
+    },
+    "project": {
+      "@id": "project"
+    },
+    "publisher": {
+      "@id": "schema:publisher"
+    },
+    "quality_flag": {
+      "@context": {
+        "text": "skos:notation",
+        "description": "skos:prefLabel",
+        "meaning": "@id"
+      },
+      "@id": "quality_flag"
+    },
+    "quantity_unit": {
+      "@type": "xsd:anyURI",
+      "@id": "schema:unitCode"
+    },
+    "quantity_value": {
+      "@type": "xsd:decimal",
+      "@id": "linkml:linkml-microschema-profile/quantity_value"
+    },
+    "relative_to_event": {
+      "@type": "xsd:anyURI",
+      "@id": "linkml:linkml-microschema-profile/relative_to_event"
+    },
+    "repository": {
+      "@id": "repository"
+    },
+    "result_time": {
+      "@type": "xsd:dateTime",
+      "@id": "sosa:resultTime"
+    },
+    "sample_count": {
+      "@type": "xsd:integer",
+      "@id": "sample_count"
+    },
+    "spatial_dimension": {
+      "@type": "xsd:integer",
+      "@id": "sf:spatialDimension"
+    },
+    "spatial_extent": {
+      "@type": "geo:wktLiteral",
+      "@id": "spatialExtent"
+    },
+    "specimen": {
+      "@type": "@id",
+      "@id": "specimen"
+    },
+    "specimen_id": "@id",
+    "specimen_type": {
+      "@context": {
+        "text": "skos:notation",
+        "description": "skos:prefLabel",
+        "meaning": "@id"
+      },
+      "@id": "specimen_type"
+    },
+    "srid": {
+      "@type": "xsd:integer",
+      "@id": "sf:SRID"
+    },
+    "start_time": {
+      "@type": "xsd:dateTime",
+      "@id": "TIME:hasBeginning"
+    },
+    "subject": {
+      "@id": "linkml:linkml-microschema-profile/subject"
+    },
+    "subject_age": {
+      "@type": "@id",
+      "@id": "linkml:linkml-microschema-profile/subject_age"
+    },
+    "temporal_extent": {
+      "@type": "@id",
+      "@id": "sosa:phenomenonTime"
+    },
+    "temporal_resolution": {
+      "@id": "temporal_resolution"
+    },
+    "temporality": {
+      "@id": "linkml:linkml-microschema-profile/temporality"
+    },
+    "title": {
+      "@id": "schema:name"
+    },
+    "trajectory": {
+      "@type": "geo:wktLiteral",
+      "@id": "geo:asWKT"
+    },
+    "uncertainty": {
+      "@type": "xsd:float",
+      "@id": "uncertainty"
+    },
+    "value": {
+      "@id": "sosa:hasSimpleResult"
+    },
+    "version": {
+      "@id": "schema:version"
+    },
+    "wkt_geometry": {
+      "@type": "geo:wktLiteral",
+      "@id": "geo:asWKT"
+    },
+    "x": {
+      "@type": "xsd:float",
+      "@id": "sf:x"
+    },
+    "y": {
+      "@type": "xsd:float",
+      "@id": "sf:y"
+    },
+    "z": {
+      "@type": "xsd:float",
+      "@id": "sf:z"
+    },
+    "AggregateObservation": {
+      "@id": "sosa:Observation",
+      "@context": {
+        "value": {
+          "@id": "sosa:hasSimpleResult",
+          "@type": "xsd:float"
+        }
+      }
+    },
+    "CodedValue": {
+      "@id": "linkml:linkml-microschema-profile/CodedValue"
+    },
+    "Curve": {
+      "@id": "sf:Curve"
+    },
+    "CurvePolygon": {
+      "@id": "sf:CurvePolygon"
+    },
+    "Dataset": {
+      "@id": "schema:Dataset"
+    },
+    "Geolocation": {
+      "@id": "geo:Feature"
+    },
+    "Geometry": {
+      "@id": "sf:Geometry"
+    },
+    "GeometryCollection": {
+      "@id": "sf:GeometryCollection"
+    },
+    "Line": {
+      "@id": "sf:Line"
+    },
+    "LinearRing": {
+      "@id": "sf:LinearRing"
+    },
+    "LineString": {
+      "@id": "sf:LineString"
+    },
+    "Measurement": {
+      "@id": "sosa:Observation"
+    },
+    "MeasurementCollection": {
+      "@id": "sosa:ObservationCollection"
+    },
+    "MicroschemaDefinition": {
+      "@id": "linkml:linkml-microschema-profile/MicroschemaDefinition"
+    },
+    "MultiCurve": {
+      "@id": "sf:MultiCurve"
+    },
+    "MultiLineString": {
+      "@id": "sf:MultiLineString"
+    },
+    "MultiPoint": {
+      "@id": "sf:MultiPoint"
+    },
+    "MultiPolygon": {
+      "@id": "sf:MultiPolygon"
+    },
+    "MultiSurface": {
+      "@id": "sf:MultiSurface"
+    },
+    "Point": {
+      "@id": "sf:Point"
+    },
+    "Polygon": {
+      "@id": "sf:Polygon"
+    },
+    "Profile": {
+      "@id": "Profile"
+    },
+    "Quantity": {
+      "@id": "linkml:linkml-microschema-profile/Quantity"
+    },
+    "Specimen": {
+      "@id": "sosa:Sample"
+    },
+    "Surface": {
+      "@id": "sf:Surface"
+    },
+    "TemporalExtent": {
+      "@id": "TIME:ProperInterval"
+    },
+    "TimeInterval": {
+      "@id": "linkml:linkml-microschema-profile/TimeInterval"
+    },
+    "Timepoint": {
+      "@id": "linkml:linkml-microschema-profile/Timepoint"
+    },
+    "TimeSeries": {
+      "@id": "TimeSeries"
+    },
+    "Transect": {
+      "@id": "Transect"
+    },
+    "ValueMicroschemaDefinition": {
+      "@id": "linkml:linkml-microschema-profile/ValueMicroschemaDefinition"
+    }
+  }
+}
