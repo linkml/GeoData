@@ -1,0 +1,59 @@
+# ---
+# mapping_set_id: https://w3id.org/linkml/geodata/mappings/geolink
+# mapping_set_title: "GeoData to GeoLink Mapping"
+# mapping_set_version: "0.1.0"
+# license: https://creativecommons.org/publicdomain/zero/1.0/
+# mapping_date: "2026-12-11"
+# comment: >-
+#   Maps GeoData schema classes and slots to the GeoLink ontology
+#   (http://schema.geolink.org/1.0/base/main#). GeoLink was developed
+#   to support cross-repository discovery of oceanographic and earth
+#   science data, making it one of the closer alignments for this schema.
+#   Section 1: class mappings. Section 2: slot mappings for Dataset,
+#   MeasurementCollection, Geolocation, Specimen, and provenance slots.
+# curie_map:
+#   gd: "https://w3id.org/linkml/geodata/"
+#   gl: "http://schema.geolink.org/1.0/base/main#"
+#   sosa: "http://www.w3.org/ns/sosa/"
+#   prov: "http://www.w3.org/ns/prov#"
+#   skos: "http://www.w3.org/2004/02/skos/core#"
+#   semapv: "https://w3id.org/semapv/vocab/vocab/"
+# ---
+subject_id	subject_label	predicate_id	object_id	object_label	mapping_justification	comment
+# --- Section 1: Class mappings ---
+gd:Dataset	Dataset	skos:exactMatch	gl:Dataset	Dataset	semapv:ManualMappingCuration	GeoData Dataset directly corresponds to gl:Dataset; both are named curated collections of earth science data
+gd:MeasurementCollection	MeasurementCollection	skos:closeMatch	gl:Dataset	Dataset	semapv:ManualMappingCuration	A MeasurementCollection is a component dataset; map as gl:Dataset with gl:isPartOf linking to the parent gd:Dataset
+gd:TimeSeries	TimeSeries	skos:closeMatch	gl:Dataset	Dataset	semapv:ManualMappingCuration	Time-ordered collection; gl:Dataset with temporal coverage metadata
+gd:Transect	Transect	skos:closeMatch	gl:Cruise	Cruise	semapv:ManualMappingCuration	A spatial transect along a vessel or vehicle path aligns with gl:Cruise (a planned, spatially trackable observing event)
+gd:Geolocation	Geolocation	skos:closeMatch	gl:Location	Location	semapv:ManualMappingCuration	Spatial location; gl:Location is a named or coordinate-defined place
+gd:Specimen	Specimen	skos:closeMatch	gl:Sample	Sample	semapv:ManualMappingCuration	Physical specimen collected from the environment; gl:Sample covers physical samples in oceanographic contexts
+gd:Measurement	Measurement	skos:closeMatch	gl:Observation	Observation	semapv:ManualMappingCuration	Single observed value; gl:Observation captures a measured property at a location and time
+gd:TemporalExtent	TemporalExtent	skos:closeMatch	gl:TimeInterval	TimeInterval	semapv:ManualMappingCuration	Closed time interval; gl:TimeInterval defined by start and end instants
+# --- Section 2: Slot mappings ---
+gd:dataset_id	dataset_id	skos:closeMatch	gl:hasIdentifier	hasIdentifier	semapv:ManualMappingCuration	Persistent dataset identifier; gl:hasIdentifier links to a gl:Identifier object carrying the URI/DOI
+gd:doi	doi	skos:closeMatch	gl:hasIdentifier	hasIdentifier	semapv:ManualMappingCuration	DOI for the dataset release; express as gl:Identifier with identifier type DOI
+gd:title	title	skos:exactMatch	gl:label	label	semapv:ManualMappingCuration	Human-readable title of the dataset
+gd:description	description	skos:exactMatch	gl:description	description	semapv:ManualMappingCuration	Free-text description
+gd:creator	creator	skos:closeMatch	gl:hasCreator	hasCreator	semapv:ManualMappingCuration	Person or organisation that created the dataset; gl:hasCreator points to a gl:Person or gl:Organization
+gd:publisher	publisher	skos:closeMatch	gl:hasPublisher	hasPublisher	semapv:ManualMappingCuration	Publishing organisation; gl:hasPublisher points to a gl:Organization
+gd:license	license	skos:exactMatch	gl:license	license	semapv:ManualMappingCuration	URI of the license governing use of the data
+gd:keywords	keywords	skos:closeMatch	gl:keyword	keyword	semapv:ManualMappingCuration	Subject keywords for the dataset
+gd:temporal_extent	temporal_extent	skos:closeMatch	gl:hasTemporalCoverage	hasTemporalCoverage	semapv:ManualMappingCuration	Overall time span; gl:hasTemporalCoverage points to a gl:TimeInterval
+gd:start_time	start_time	skos:exactMatch	gl:startTime	startTime	semapv:ManualMappingCuration	ISO 8601 start of the temporal interval
+gd:end_time	end_time	skos:exactMatch	gl:endTime	endTime	semapv:ManualMappingCuration	ISO 8601 end of the temporal interval
+gd:spatial_extent	spatial_extent	skos:closeMatch	gl:hasSpatialCoverage	hasSpatialCoverage	semapv:ManualMappingCuration	Spatial footprint of the dataset; gl:hasSpatialCoverage points to a gl:Location
+gd:geolocation	geolocation	skos:exactMatch	gl:hasLocation	hasLocation	semapv:ManualMappingCuration	Spatial location of an observation or specimen
+gd:latitude	latitude	skos:exactMatch	gl:lat	lat	semapv:ManualMappingCuration	WGS84 decimal latitude
+gd:longitude	longitude	skos:exactMatch	gl:long	long	semapv:ManualMappingCuration	WGS84 decimal longitude
+gd:place_uri	place_uri	skos:closeMatch	gl:hasLocation	hasLocation	semapv:ManualMappingCuration	URI of a named place; gl:hasLocation can reference a named gl:Location by URI
+gd:collections	collections	skos:closeMatch	gl:hasPart	hasPart	semapv:ManualMappingCuration	Nested MeasurementCollections within a Dataset; gl:hasPart for sub-dataset components
+gd:measurement_type	measurement_type	skos:closeMatch	gl:hasVariable	hasVariable	semapv:ManualMappingCuration	The property being measured; gl:hasVariable links a dataset to a gl:Variable describing the measured quantity
+gd:platform	platform	skos:closeMatch	gl:hasPlatform	hasPlatform	semapv:ManualMappingCuration	Observing platform (ship, buoy, satellite); gl:hasPlatform links to a gl:Platform object
+gd:observer	observer	skos:closeMatch	gl:hasCreator	hasCreator	semapv:ManualMappingCuration	Person who made the observation; gl:hasCreator on the observation or dataset
+gd:laboratory	laboratory	skos:closeMatch	gl:hasCreator	hasCreator	semapv:ManualMappingCuration	Laboratory or facility; can be represented as a gl:Organization via gl:hasCreator
+gd:project	project	skos:closeMatch	gl:isPartOf	isPartOf	semapv:ManualMappingCuration	Project or programme; gl:isPartOf links the dataset to a gl:Program or parent gl:Dataset
+gd:collected_by	collected_by	skos:closeMatch	gl:hasCreator	hasCreator	semapv:ManualMappingCuration	Person who collected the specimen; gl:hasCreator on the sample record
+gd:repository	repository	skos:closeMatch	gl:heldBy	heldBy	semapv:ManualMappingCuration	Institution holding the specimen; gl:heldBy points to a gl:Organization
+gd:specimen_id	specimen_id	skos:closeMatch	gl:hasIdentifier	hasIdentifier	semapv:ManualMappingCuration	Specimen identifier; gl:hasIdentifier links to a gl:Identifier
+gd:igsn	igsn	skos:closeMatch	gl:hasIdentifier	hasIdentifier	semapv:ManualMappingCuration	IGSN as a gl:Identifier with type IGSN
+gd:trajectory	trajectory	skos:closeMatch	gl:hasTrack	hasTrack	semapv:ManualMappingCuration	WKT LineString path of a transect or moving platform; gl:hasTrack carries the spatial track of a cruise or deployment

@@ -1,0 +1,60 @@
+# ---
+# mapping_set_id: https://w3id.org/linkml/geodata/mappings/soterml
+# mapping_set_title: "GeoData to SoTerML / ISO 28258 Mapping"
+# mapping_set_version: "0.1.0"
+# license: https://creativecommons.org/publicdomain/zero/1.0/
+# mapping_date: "2026-12-11"
+# comment: >-
+#   Maps GeoData schema classes and slots to SoTerML (Soil and Terrain
+#   Markup Language) and the underlying ISO 28258 (Soil data — Domain
+#   model) conceptual model. SoTerML is a GML application schema developed
+#   by ISRIC for exchange of soil profile and terrain data; it is narrower
+#   in scope than GeoData (soil only) but provides richer soil-specific
+#   structure. These mappings apply when gd:matrix = ENVO:00001998 (soil).
+#   Section 1: class mappings. Section 2: slot mappings for Profile,
+#   Measurement (soil context), and Specimen (soil sample) classes.
+#   Namespace for SoTerML terms is provisional — confirm against the
+#   current ISRIC / ISO 28258 release.
+# curie_map:
+#   gd: "https://w3id.org/linkml/geodata/"
+#   soterml: "http://www.isric.org/def/soterml/"
+#   iso28258: "http://def.isotc211.org/iso28258/2013/"
+#   glosis: "http://w3id.org/glosis/model/v1.0.0/"
+#   sosa: "http://www.w3.org/ns/sosa/"
+#   ENVO: "http://purl.obolibrary.org/obo/ENVO_"
+#   skos: "http://www.w3.org/2004/02/skos/core#"
+#   semapv: "https://w3id.org/semapv/vocab/vocab/"
+# ---
+subject_id	subject_label	predicate_id	object_id	object_label	mapping_justification	comment
+# --- Section 1: Class mappings ---
+# Note: GLoSIS (Global Soil Information System) linked data model at
+# http://w3id.org/glosis/ provides a more RDF-native expression of
+# ISO 28258; glosis: URIs are preferred where available.
+gd:Profile	Profile	skos:closeMatch	glosis:SoilProfile	SoilProfile	semapv:ManualMappingCuration	A depth-ordered MeasurementCollection with matrix=soil corresponds to a GLoSIS/ISO 28258 SoilProfile; closeMatch because gd:Profile is matrix-agnostic
+gd:Profile	Profile	skos:closeMatch	soterml:SoilProfile	SoilProfile	semapv:ManualMappingCuration	SoTerML SoilProfile — a vertical section through soil layers described at a fixed location
+gd:Measurement	Measurement	skos:closeMatch	glosis:SoilHorizon	SoilHorizon	semapv:ManualMappingCuration	When matrix=soil and depth is set, a Measurement represents a property observation on a soil horizon; closeMatch because SoilHorizon is a physical layer, not a single measurement
+gd:Measurement	Measurement	skos:closeMatch	soterml:SoilHorizon	SoilHorizon	semapv:ManualMappingCuration	SoTerML SoilHorizon carries soil property observations alongside upper/lower depth bounds
+gd:Geolocation	Geolocation	skos:closeMatch	glosis:SoilSite	SoilSite	semapv:ManualMappingCuration	Fixed location of a soil profile description; GLoSIS SoilSite carries coordinates and site metadata
+gd:Geolocation	Geolocation	skos:closeMatch	soterml:SoilSite	SoilSite	semapv:ManualMappingCuration	SoTerML SoilSite — the described location associated with a SoilProfile
+gd:Specimen	Specimen	skos:closeMatch	glosis:SoilSpecimen	SoilSpecimen	semapv:ManualMappingCuration	A physical soil sample collected from a horizon or profile; closeMatch when specimen_type=soil
+gd:AggregateObservation	AggregateObservation	skos:closeMatch	glosis:SoilBody	SoilBody	semapv:ManualMappingCuration	An aggregated observation over a spatial soil unit loosely corresponds to a GLoSIS SoilBody (a spatial unit with representative soil properties)
+# --- Section 2: Slot mappings ---
+gd:depth	depth	skos:closeMatch	glosis:lowerDepth	lowerDepth	semapv:ManualMappingCuration	Depth below surface in metres; gd:depth is a single value that conventionally denotes the base of the sampled layer, mapping to GLoSIS lowerDepth
+gd:depth	depth	skos:closeMatch	soterml:lowerDepth	lowerDepth	semapv:ManualMappingCuration	SoTerML horizon lower boundary depth (positive downward, metres)
+gd:elevation	elevation	skos:exactMatch	glosis:elevation	elevation	semapv:ManualMappingCuration	Elevation of the soil site above reference datum in metres
+gd:geolocation	geolocation	skos:closeMatch	glosis:hasSoilSite	hasSoilSite	semapv:ManualMappingCuration	Spatial location of the profile or measurement; GLoSIS hasSoilSite links a SoilProfile to its SoilSite
+gd:measurement_type	measurement_type	skos:closeMatch	glosis:SoilProperty	SoilProperty	semapv:ManualMappingCuration	The soil property being measured (pH, organic carbon, texture, etc.); GLoSIS SoilProperty is a controlled class of measurable soil attributes
+gd:value	value	skos:closeMatch	glosis:SoilObservation	SoilObservation	semapv:ManualMappingCuration	Observed soil property value; GLoSIS SoilObservation carries the result, unit, and procedure
+gd:unit	unit	skos:closeMatch	glosis:unit	unit	semapv:ManualMappingCuration	Unit of the measured value; both use standard unit vocabularies
+gd:matrix	matrix	skos:closeMatch	glosis:soilMaterial	soilMaterial	semapv:ManualMappingCuration	When matrix=ENVO:00001998 (soil), maps to GLoSIS soilMaterial; SoTerML mappings apply only in the soil matrix context
+gd:label	label	skos:exactMatch	glosis:label	label	semapv:ManualMappingCuration	Human-readable label for the profile, horizon, or site
+gd:description	description	skos:exactMatch	glosis:description	description	semapv:ManualMappingCuration	Free-text description of the soil profile or site
+gd:collection_location	collection_location	skos:exactMatch	glosis:hasSoilSite	hasSoilSite	semapv:ManualMappingCuration	Location where the soil specimen or profile was described
+gd:collection_time	collection_time	skos:closeMatch	glosis:observationTime	observationTime	semapv:ManualMappingCuration	Date and time the soil sample or profile was described
+gd:collected_by	collected_by	skos:closeMatch	glosis:describedBy	describedBy	semapv:ManualMappingCuration	Person or organisation who described/collected the soil sample; GLoSIS describedBy on SoilProfile
+gd:preparation_method	preparation_method	skos:closeMatch	glosis:SoilPreparationProcedure	SoilPreparationProcedure	semapv:ManualMappingCuration	Soil sample preparation (air-drying, sieving, etc.); GLoSIS SoilPreparationProcedure
+gd:instrument	instrument	skos:closeMatch	glosis:SoilAnalysisProcedure	SoilAnalysisProcedure	semapv:ManualMappingCuration	Analytical method or instrument used; GLoSIS SoilAnalysisProcedure
+gd:uncertainty	uncertainty	skos:closeMatch	glosis:resultQuality	resultQuality	semapv:ManualMappingCuration	Measurement uncertainty; GLoSIS resultQuality captures precision and accuracy metadata
+gd:quality_flag	quality_flag	skos:closeMatch	glosis:resultQuality	resultQuality	semapv:ManualMappingCuration	QA/QC status of the soil measurement
+gd:temporal_extent	temporal_extent	skos:closeMatch	glosis:observationTime	observationTime	semapv:ManualMappingCuration	Time interval over which the profile was described or sampled
+gd:spatial_extent	spatial_extent	skos:closeMatch	glosis:soilBodyExtent	soilBodyExtent	semapv:ManualMappingCuration	Spatial footprint; GLoSIS soilBodyExtent for the area covered by a SoilBody
