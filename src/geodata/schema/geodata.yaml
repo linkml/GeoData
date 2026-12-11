@@ -821,6 +821,8 @@ classes:
     class_uri: sosa:Observation
     instantiates:
       - MicroschemaDefinition
+    annotations:
+      domain_of_use: environmental
     slots:
       - matrix
       - geolocation
@@ -855,6 +857,8 @@ classes:
       result_time:
         required: true
 
+#maybe these need to be mixins?
+#how should an AggregateObservation be related to a Measurement?
   AggregateObservation:
     description: >-
       A single derived value produced by applying a statistical function to
@@ -878,7 +882,6 @@ classes:
       - temporal_extent
       - spatial_extent
       - missing_value_treatment
-      # should I have here as a slot, geometry_type and the range would be a Geometry?
     slot_usage:
       value:
         required: true
@@ -908,7 +911,6 @@ classes:
       - label
       - description
       - license
-      # should I have here as a slot, geometry_type and the range would be a Geometry?
     slot_usage:
       measurements:
         required: true
@@ -1177,3 +1179,80 @@ classes:
       (OGC 06-103r4, §6.1.17)
     is_a: MultiSurface
     class_uri: sf:MultiPolygon
+
+##########################
+# Measurement Microschema
+##########################
+
+  AirTemperatureMeasurement:
+    is_a: Measurement
+    description: >-
+      copy
+    rules:
+      - preconditions:
+          slot_conditions:
+            measurement_type:
+              any_of:
+                - equals_string: ENVO:09200001
+                - equals_string: BERVO:0001370
+        postconditions:
+          slot_conditions:
+            unit:
+              any_of:
+                - equals_string: Cel
+                - equals_string: [degF]
+                - equals_string: K
+            instrument:
+              any_of:
+                - equals_string: liquid_in_glass_thermometer
+                - equals_string: bimetallic_thermometer
+                - equals_string: gas_thermometer
+                - equals_string: thermistor
+                - equals_string: resistance_temperature_detector
+                - equals_string: thermocouple
+                - equals_string: integrated_circuit_sensor
+                - equals_string: infrared_thermometer
+                - equals_string: atmospheric_sounder
+                - equals_string: lidar
+            matrix:
+              - equals_string: ENVO:00002005
+
+  AirTemperaturePointMeasurement2m:
+    is_a: AirTemperatureMeasurement
+    description: >-
+      measurement of air temperature at a point 2 m above the ground surface
+    slot_usage:
+      geolocation:
+        - geometry:
+          - equals_string: Point
+      geolocation:
+        - geometry:
+          - z:
+            - equals_string: 2
+#do I need depth and elevation in Measurement?
+#how do I say that this is a point and restrict to 2m elevation?
+
+  MeanRadiantTemperature:
+    is_a: 
+
+  WindSpeedMeasurement:
+    is_a: Measurement
+
+  HumidityMeasurement:
+    is_a: Measurement
+
+  RelativeHumidityMeasurement:
+    is_a: HumidityMeasurement
+
+  DewPointTemperatureMeasurement:
+    is_a: HumidityMeasurement
+
+  WaterVaporPressureMeasurement:
+    is_a: HumidityMeasurement
+
+  UniversalThermalClimateIndex:
+    is_a: 
+    description: >-
+      the air temperature of a standardized reference environmlent that produces the same 
+      dynamic physiological response in a human body as the actual outdoor conditions
+    
