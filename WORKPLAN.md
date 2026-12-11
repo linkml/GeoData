@@ -273,6 +273,22 @@ The schema will use W3C SOSA/SSN as the foundational observation model, since it
 - [x] Publish schema to a persistent URI namespace. `docs/namespace-registration.md` contains the content-negotiated `.htaccess` for the w3id.org PR (HTML → GitHub Pages, RDF → schema YAML). **Action required:** submit PR to perma-id/w3id.org adding `linkml/geodata/.htaccess`.
 - [x] Submit namespace registration to relevant communities. Submission instructions for ESIP, AGU, and OGC documented in `docs/namespace-registration.md` with required metadata pre-filled. **Action required:** complete external submissions.
 
+### Phase 6 — Measurement Microschema Expansion (in progress)
+
+Extends the Phase 2 microschema work to cover a broader set of environmental
+and thermal comfort measurement types.
+
+- [~] **Air temperature** (`AirTemperatureMeasurement`): precondition rules on `measurement_type` (ENVO:09200001, BERVO:0001370); postconditions constraining `unit`, `instrument`, and `matrix`. **Known issue:** units use UCUM strings (`Cel`, `[degF]`, `K`) — need to convert to QUDT URIs (`unit:DEG_C`, `unit:DEG_F`, `unit:K`).
+- [~] **Air temperature at 2 m** (`AirTemperaturePointMeasurement2m`): subclass of `AirTemperatureMeasurement` restricting geolocation to a `Point` at z = 2 m. **Known issue:** `slot_usage` syntax is malformed — needs fixing.
+- [ ] **Mean radiant temperature** (`MeanRadiantTemperature`): `is_a` not yet set; rules TBD.
+- [ ] **Wind speed** (`WindSpeedMeasurement`): stub; rules TBD.
+- [ ] **Humidity** (`HumidityMeasurement`, `RelativeHumidityMeasurement`, `DewPointTemperatureMeasurement`, `WaterVaporPressureMeasurement`): hierarchy in place; rules TBD.
+- [ ] **Universal Thermal Climate Index** (`UniversalThermalClimateIndex`): `is_a` not yet set; description draft contains typo; rules TBD.
+- [ ] Resolve open design questions (inline comments in schema):
+  - Should `AggregateObservation` and `MeasurementCollection` be mixins?
+  - How should `AggregateObservation` relate to `Measurement` beyond `prov:wasDerivedFrom`?
+  - Is restricting `geolocation.geometry` to `Point` with z = 2 the right pattern for `AirTemperaturePointMeasurement2m`, or should a separate depth/elevation slot be used?
+
 ---
 
 ## 7. Key Files to Create
