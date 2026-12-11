@@ -81,6 +81,10 @@
          <lastmod>2026-12-11</lastmod>
     </url>
     <url>
+         <loc>https://linkml.github.io/GeoData/elements/GeoJSONLiteral/</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
          <loc>https://linkml.github.io/GeoData/elements/Geolocation/</loc>
          <lastmod>2026-12-11</lastmod>
     </url>
@@ -241,6 +245,10 @@
          <lastmod>2026-12-11</lastmod>
     </url>
     <url>
+         <loc>https://linkml.github.io/GeoData/elements/WKBLiteral/</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
          <loc>https://linkml.github.io/GeoData/elements/WKTLiteral/</loc>
          <lastmod>2026-12-11</lastmod>
     </url>
@@ -262,6 +270,10 @@
     </url>
     <url>
          <loc>https://linkml.github.io/GeoData/elements/area/</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://linkml.github.io/GeoData/elements/bbox/</loc>
          <lastmod>2026-12-11</lastmod>
     </url>
     <url>
@@ -366,6 +378,14 @@
     </url>
     <url>
          <loc>https://linkml.github.io/GeoData/elements/geolocation/</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://linkml.github.io/GeoData/elements/geom_geojson/</loc>
+         <lastmod>2026-12-11</lastmod>
+    </url>
+    <url>
+         <loc>https://linkml.github.io/GeoData/elements/geom_wkb/</loc>
          <lastmod>2026-12-11</lastmod>
     </url>
     <url>

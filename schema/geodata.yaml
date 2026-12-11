@@ -96,6 +96,22 @@ types:
     from_schema: https://w3id.org/linkml/geodata
     base: str
     uri: geo:wktLiteral
+  GeoJSONLiteral:
+    name: GeoJSONLiteral
+    definition_uri: https://w3id.org/linkml/geodata/GeoJSONLiteral
+    description: A geometry encoded as a GeoJSON literal (RFC 7946). Coordinate order
+      is longitude, latitude, elevation (x, y, z).
+    from_schema: https://w3id.org/linkml/geodata
+    base: str
+    uri: geo:geoJSONLiteral
+  WKBLiteral:
+    name: WKBLiteral
+    definition_uri: https://w3id.org/linkml/geodata/WKBLiteral
+    description: A geometry encoded as a Well-Known Binary (WKB) literal, represented
+      here as a base64-encoded string. WKB is the preferred geometry encoding in GeoParquet.
+    from_schema: https://w3id.org/linkml/geodata
+    base: str
+    uri: geo:wkbLiteral
   Datetime:
     name: Datetime
     definition_uri: https://w3id.org/linkml/geodata/Datetime
@@ -1441,6 +1457,50 @@ slots:
     domain_of:
     - Geometry
     range: WKTLiteral
+  geom_geojson:
+    name: geom_geojson
+    definition_uri: https://w3id.org/linkml/geodata/geom_geojson
+    description: Serialisation of this geometry as a GeoJSON literal (RFC 7946 / GeoSPARQL
+      1.1 geo:asGeoJSON). Coordinate order is [longitude, latitude, elevation]. Use
+      for GeoJSON and GeoParquet interoperability.
+    from_schema: https://w3id.org/linkml/geodata
+    mappings:
+    - geo:asGeoJSON
+    slot_uri: geo:asGeoJSON
+    owner: Geometry
+    domain_of:
+    - Geometry
+    range: GeoJSONLiteral
+  geom_wkb:
+    name: geom_wkb
+    definition_uri: https://w3id.org/linkml/geodata/geom_wkb
+    description: Serialisation of this geometry as a Well-Known Binary (WKB) literal
+      encoded as a base64 string (GeoSPARQL 1.1 geo:asWKB). WKB is the preferred encoding
+      in GeoParquet.
+    from_schema: https://w3id.org/linkml/geodata
+    mappings:
+    - geo:asWKB
+    slot_uri: geo:asWKB
+    owner: Geometry
+    domain_of:
+    - Geometry
+    range: WKBLiteral
+  bbox:
+    name: bbox
+    definition_uri: https://w3id.org/linkml/geodata/bbox
+    description: 'Bounding box of the geometry as an array of numbers following the
+      GeoJSON convention: [min_longitude, min_latitude, max_longitude, max_latitude]
+      for 2-D, with optional min/max elevation appended for 3-D. Encoded here as a
+      multivalued string slot.'
+    from_schema: https://w3id.org/linkml/geodata
+    mappings:
+    - geo:hasBoundingBox
+    slot_uri: geo:hasBoundingBox
+    owner: Geometry
+    domain_of:
+    - Geometry
+    range: string
+    multivalued: true
   x:
     name: x
     definition_uri: https://w3id.org/linkml/geodata/x
@@ -2590,6 +2650,9 @@ classes:
     - is_simple
     - srid
     - geom_wkt
+    - geom_geojson
+    - geom_wkb
+    - bbox
     class_uri: sf:Geometry
   Point:
     name: Point
@@ -2608,6 +2671,9 @@ classes:
     - is_simple
     - srid
     - geom_wkt
+    - geom_geojson
+    - geom_wkb
+    - bbox
     - Point_x
     - Point_y
     - z
@@ -2642,6 +2708,9 @@ classes:
     - is_simple
     - srid
     - geom_wkt
+    - geom_geojson
+    - geom_wkb
+    - bbox
     - curve_length
     - is_closed
     - is_ring
@@ -2669,6 +2738,9 @@ classes:
     - is_simple
     - srid
     - geom_wkt
+    - geom_geojson
+    - geom_wkb
+    - bbox
     - curve_length
     - is_closed
     - is_ring
@@ -2690,6 +2762,9 @@ classes:
     - is_simple
     - srid
     - geom_wkt
+    - geom_geojson
+    - geom_wkb
+    - bbox
     - curve_length
     - is_closed
     - is_ring
@@ -2713,6 +2788,9 @@ classes:
     - is_simple
     - srid
     - geom_wkt
+    - geom_geojson
+    - geom_wkb
+    - bbox
     - curve_length
     - is_closed
     - is_ring
@@ -2737,6 +2815,9 @@ classes:
     - is_simple
     - srid
     - geom_wkt
+    - geom_geojson
+    - geom_wkb
+    - bbox
     - area
     - perimeter
     - Surface_dimension
@@ -2762,6 +2843,9 @@ classes:
     - is_simple
     - srid
     - geom_wkt
+    - geom_geojson
+    - geom_wkb
+    - bbox
     - area
     - perimeter
     - Surface_dimension
@@ -2784,6 +2868,9 @@ classes:
     - is_simple
     - srid
     - geom_wkt
+    - geom_geojson
+    - geom_wkb
+    - bbox
     - area
     - perimeter
     - Surface_dimension
@@ -2808,6 +2895,9 @@ classes:
     - is_simple
     - srid
     - geom_wkt
+    - geom_geojson
+    - geom_wkb
+    - bbox
     - num_geometries
     class_uri: sf:GeometryCollection
   MultiPoint:
@@ -2827,6 +2917,9 @@ classes:
     - is_simple
     - srid
     - geom_wkt
+    - geom_geojson
+    - geom_wkb
+    - bbox
     - num_geometries
     class_uri: sf:MultiPoint
   MultiCurve:
@@ -2848,6 +2941,9 @@ classes:
     - is_simple
     - srid
     - geom_wkt
+    - geom_geojson
+    - geom_wkb
+    - bbox
     - num_geometries
     - curve_length
     - is_closed
@@ -2869,6 +2965,9 @@ classes:
     - is_simple
     - srid
     - geom_wkt
+    - geom_geojson
+    - geom_wkb
+    - bbox
     - num_geometries
     - curve_length
     - is_closed
@@ -2891,6 +2990,9 @@ classes:
     - is_simple
     - srid
     - geom_wkt
+    - geom_geojson
+    - geom_wkb
+    - bbox
     - num_geometries
     - area
     - perimeter
@@ -2913,6 +3015,9 @@ classes:
     - is_simple
     - srid
     - geom_wkt
+    - geom_geojson
+    - geom_wkb
+    - bbox
     - num_geometries
     - area
     - perimeter
@@ -3016,7 +3121,7 @@ classes:
     class_uri: https://w3id.org/linkml/linkml-microschema-profile/CodedValue
 metamodel_version: 1.11.0
 source_file: geodata.yaml
-source_file_date: '2026-12-11T16:43:28'
-source_file_size: 33515
-generation_date: '2026-12-11T16:43:37'
+source_file_date: '2026-12-11T16:51:30'
+source_file_size: 34963
+generation_date: '2026-12-11T16:51:39'
 
